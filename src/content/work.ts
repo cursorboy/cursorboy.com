@@ -1,5 +1,5 @@
 // ───────────────────────────────────────────────────────────────────────────
-//  THE REEL, data for the /work experience.
+//  Data for the /work experience.
 //  This augments the projects in portfolio.ts without touching them, so the
 //  case-study pages (/work/[slug]) keep working. Edit THIS file to:
 //   • move a project between chapters (Main · Hackathon · Design)
@@ -26,21 +26,21 @@ export const workGroups: {
 }[] = [
   {
     id: "main",
-    label: "Main",
+    label: "Products",
     blurb: "Full products, designed, built, and shipped end to end.",
-    color: projectCategories.build.color, // warm terracotta
+    color: projectCategories.build.color,
   },
   {
     id: "hackathon",
     label: "Hackathon",
     blurb: "Built fast, under the clock, one sitting, one sharp idea.",
-    color: projectCategories.mini.color, // muted teal
+    color: projectCategories.mini.color,
   },
   {
     id: "design",
     label: "Design",
     blurb: "Interfaces, motion, and visual studies.",
-    color: projectCategories.design.color, // dusty violet
+    color: projectCategories.design.color,
   },
 ];
 

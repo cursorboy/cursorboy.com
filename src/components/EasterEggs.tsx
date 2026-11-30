@@ -21,7 +21,6 @@ const KONAMI = [
  * Hidden delights:
  *  1. A styled console greeting on load.
  *  2. Konami code → particle burst + a secret toast.
- *  3. Typing "piam" anywhere → quick wink toast.
  */
 export default function EasterEggs() {
   const [toast, setToast] = useState<string | null>(null);
@@ -29,21 +28,24 @@ export default function EasterEggs() {
   useEffect(() => {
     // 1. console greeting
     const css = "color:#16130f;font:600 14px ui-monospace,monospace";
-    // eslint-disable-next-line no-console
     console.log(`%c${secrets.console}`, css);
 
     let kIdx = 0;
-    let typed = "";
     let toastTimer: number;
 
     function fire(message: string, burst = false) {
       setToast(message);
-      if (burst) window.dispatchEvent(new Event("kinetic:burst"));
+      if (burst) {
+        window.dispatchEvent(new Event("kinetic:burst"));
+        window.dispatchEvent(new Event("stray:parade"));
+      }
       window.clearTimeout(toastTimer);
       toastTimer = window.setTimeout(() => setToast(null), 3400);
     }
 
     function onKey(e: KeyboardEvent) {
+      // typing into a field is not a secret code
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       // konami
       const want = KONAMI[kIdx];
       if (e.key.toLowerCase() === want.toLowerCase()) {
@@ -56,11 +58,6 @@ export default function EasterEggs() {
         kIdx = e.key === KONAMI[0] ? 1 : 0;
       }
 
-      // keyword listener
-      if (e.key.length === 1) {
-        typed = (typed + e.key.toLowerCase()).slice(-8);
-        if (typed.endsWith("piam")) fire("hey, that's me. ", true);
-      }
     }
 
     window.addEventListener("keydown", onKey);
@@ -80,7 +77,6 @@ export default function EasterEggs() {
           exit={{ opacity: 0, y: 12, scale: 0.98 }}
           transition={{ type: "spring", stiffness: 220, damping: 20 }}
         >
-          <span className="eggDot" />
           {toast}
         </motion.div>
       )}

@@ -1,117 +1,38 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { person } from "@/content/portfolio";
 import { SCENES } from "@/content/scenes";
-
-/**
- * Persistent chrome that survives every route change: the wordmark (home),
- * the footer stamp, and global keyboard navigation.
- *
- * It is anchored during view transitions (see `view-transition-name: chrome`
- * in scenes.css) so it never slides, it is the one fixed reference point while
- * the scenes move underneath it.
- */
-// The cursor museum, click the "." in cursorboy.com to cycle these.
-const ARROW =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M4 3 L4 19 L8.5 14.5 L11.5 20 L14 19 L11 13.5 L17 13.5 Z' fill='white' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E\") 4 3, auto";
-const HOURGLASS =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cg fill='black'%3E%3Crect x='5' y='3' width='14' height='2'/%3E%3Crect x='5' y='19' width='14' height='2'/%3E%3Cpath d='M6 5 H18 L12 12 Z'/%3E%3Cpath d='M12 12 L18 19 H6 Z'/%3E%3C/g%3E%3C/svg%3E\") 12 12, wait";
-const CURSORS: { label: string; css: string }[] = [
-  { label: "system", css: "auto" },
-  { label: "arrow", css: ARROW },
-  { label: "hourglass", css: HOURGLASS },
-  { label: "hand", css: "pointer" },
-  { label: "crosshair", css: "crosshair" },
-  { label: "grab", css: "grabbing" },
-  { label: "help", css: "help" },
-];
+import { hint } from "@/lib/flock";
 
 export default function SiteChrome() {
-  const [cursorIdx, setCursorIdx] = useState(0);
-  const [cursorLabel, setCursorLabel] = useState<string | null>(null);
   const pathname = usePathname();
-  const router = useRouter();
-  const onHome = pathname === "/";
-
-  const cycleCursor = useCallback((e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setCursorIdx((prev) => {
-      const next = (prev + 1) % CURSORS.length;
-      const c = CURSORS[next];
-      document.documentElement.style.cursor = c.css === "auto" ? "" : c.css;
-      setCursorLabel(c.label);
-      window.clearTimeout((window as unknown as { __ct?: number }).__ct);
-      (window as unknown as { __ct?: number }).__ct = window.setTimeout(
-        () => setCursorLabel(null),
-        1400
-      );
-      return next;
-    });
-  }, []);
-
-  // ── keyboard travel: esc → home, ← → between scenes ───────────────────────
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "Escape" && !onHome) {
-        router.push("/", { transitionTypes: ["nav-back"] });
-        return;
-      }
-      if (onHome) return;
-      const i = SCENES.findIndex((s) => s.href === pathname);
-      if (i === -1) return;
-      if (e.key === "ArrowRight") {
-        const next = SCENES[(i + 1) % SCENES.length];
-        router.push(next.href, { transitionTypes: ["nav-forward"] });
-      } else if (e.key === "ArrowLeft") {
-        const prev = SCENES[(i - 1 + SCENES.length) % SCENES.length];
-        router.push(prev.href, { transitionTypes: ["nav-back"] });
-      }
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onHome, pathname, router]);
-
   return (
-    <>
-      <header className="chrome chromeTop" data-vt="chrome">
-        <Link
-          href="/"
-          className="markWrap"
-          transitionTypes={["nav-back"]}
-          aria-label="Home"
-        >
-          <span className="mark">
-            cursorboy
-            <span
-              className="markDot"
-              role="button"
-              tabIndex={0}
-              aria-label="Cycle cursor"
-              title="click me"
-              onClick={cycleCursor}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ")
-                  cycleCursor(e as unknown as React.MouseEvent);
-              }}
-            >
-              .
-            </span>
-            <span className="markDim">com</span>
-            {cursorLabel && <span className="markCursorTag">{cursorLabel}</span>}
-          </span>
-          <span className="markNote">
-            (not based off of cursor, this was my xbox360 username back in
-            2012.)
-          </span>
-        </Link>
-      </header>
-
-      <span className="chrome chromeStamp">est · 2026 · {person.location}</span>
-    </>
+    <header className="chrome">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Link href="/" className="mark">
+        cursorboy
+      </Link>
+      <nav aria-label="Pages">
+        <ul>
+          {SCENES.map((s) => (
+            <li key={s.id}>
+              <Link
+                href={s.href}
+                aria-current={pathname.startsWith(s.href) ? "page" : undefined}
+                onPointerEnter={(e) => e.pointerType === "mouse" && hint(s.id)}
+                onPointerLeave={() => hint(null)}
+                onFocus={(e) => e.currentTarget.matches(":focus-visible") && hint(s.id)}
+                onBlur={() => hint(null)}
+              >
+                {s.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
   );
 }

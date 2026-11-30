@@ -16,7 +16,7 @@ cursorboy.com is Piam Parekh's personal portfolio. The /experience surface answe
 A security-native builder's history: broke into systems from age twelve (won his first national CTF at 13, 2017), now builds and ships products end to end. The chronology itself — kid CTF winner to forward-deployed security engineer — is the claim competitors cannot copy.
 
 ## Operating Context
-Site is a Next.js App Router project. Content is data-driven from src/content/portfolio.ts (`experience` array, `track: "pro" | "campus"`). Site chrome: fixed wordmark top-left, fixed scene rail bottom, keyboard scene navigation, view transitions. Dev on localhost:3005.
+Site is a Next.js App Router project. Content is data-driven from src/content/portfolio.ts (`experience` array, `track: "pro" | "campus"`). Site chrome: header with all four pages, a next-page band at the foot of each page, one persistent flock of cursors that forms each page.
 
 ## Capabilities and Constraints
 - Two experience tracks: Professional (8 roles, 2022–now, ends at Alaris Security FDE intern) and Campus & beyond (Eagle Scout, 2017 national CTF win, CTF competitor since 2018, Consult Your Community, Sigma Eta Pi).
@@ -27,9 +27,8 @@ Site is a Next.js App Router project. Content is data-driven from src/content/po
 
 ## Brand Commitments
 - Name: cursorboy / Piam Parekh. Voice: plain-spoken, a little playful, concrete.
-- Incumbent site world: warm cream ground (#e4dcc9) with film grain, JetBrains Mono body, kinetic touches. The cream ground + grain is site-wide chrome and stays.
-- Rejected by user: terracotta/orange accents; Fraunces (and the cream+serif+terracotta look generally); Bricolage Grotesque ("AI generated"); round pills.
-- Category colors exist in code (teal #4f8a7b, violet #9b6bb0) but are not binding for this surface.
+- The cursor is the brand. World, tokens and rules live in DESIGN.md (the old cream ground and grain were replaced at the user's request).
+- Rejected by user: terracotta/orange accents; Fraunces (and the cream+serif+terracotta look generally); Bricolage Grotesque ("AI generated"); round pills; the chat feature; multi-colour pages, tool docks and draggable toys (too much going on).
 
 ## Evidence on Hand
 All real: role data in src/content/portfolio.ts; logos in public/logos/ (teachshare, doordash, ucsb, cyc, sigma-eta-pi, neuraniche, brains-motion, alaris); durations computed from real spans. No testimonials, no invented metrics. Alaris details are thin (title, span, two tags) — do not fabricate more.

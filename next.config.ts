@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  experimental: {
-    // React <ViewTransition> for cinematic cross-route choreography.
-    viewTransition: true,
-  },
+  // it used to be called that
+  redirects: async () => [{ source: "/work/yourvault", destination: "/work/yanto", permanent: true }],
 };
 
 export default nextConfig;

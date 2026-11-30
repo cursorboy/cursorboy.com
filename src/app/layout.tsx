@@ -1,25 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, JetBrains_Mono } from "next/font/google";
+import { Hedvig_Letters_Sans, National_Park } from "next/font/google";
 import { person } from "@/content/portfolio";
 import Providers from "@/components/Providers";
 import SiteChrome from "@/components/SiteChrome";
+import Flock from "@/components/Flock";
+import Strays from "@/components/Strays";
+import Pointer from "@/components/Pointer";
 import EasterEggs from "@/components/EasterEggs";
 import "./globals.css";
-import "./scenes.css";
-import "./work-deck.css";
 
-const display = Fraunces({
+const display = National_Park({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "600", "700", "800"],
-  style: ["normal", "italic"],
+  weight: ["500", "700", "800"],
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
+const body = Hedvig_Letters_Sans({
   subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500"],
+  variable: "--font-body",
+  weight: "400",
   display: "swap",
 });
 
@@ -27,17 +27,17 @@ const name = `${person.first} ${person.last}`;
 
 export const metadata: Metadata = {
   title: `${name} · ${person.role}`,
-  description: person.pitch,
+  description: `${name}. ${person.role}.`,
   authors: [{ name }],
   openGraph: {
     title: `${name} · ${person.role}`,
-    description: person.pitch,
+    description: `${name}. ${person.role}.`,
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e4dcc9",
+  themeColor: "#f1f5f9",
 };
 
 export default function RootLayout({
@@ -46,24 +46,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${mono.variable}`}
+      className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        {/* On a full page load of home (refresh / direct entry) → mark <html>
-            so the intro plays. This inline script does NOT run on client-side
-            navigation, so returning from a sub-page won't replay it. */}
+      <body>
+        {/* keep a page's words back until the cursors are here to type them */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(location.pathname==='/'){document.documentElement.classList.add('intro-first');setTimeout(function(){document.documentElement.classList.remove('intro-first')},5500);}}catch(e){}`,
+            __html: `if("highlights" in CSS&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.build="wait"`,
           }}
         />
-      </head>
-      <body>
         <Providers>
           <SiteChrome />
           {children}
+          <Flock />
           <EasterEggs />
+          <Strays />
+          <Pointer />
         </Providers>
       </body>
     </html>

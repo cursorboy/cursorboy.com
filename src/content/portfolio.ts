@@ -49,17 +49,17 @@ export const projectCategories: Record<
   build: {
     label: "Builds",
     blurb: "Full products, shipped end to end.",
-    color: "#c2703d", // warm terracotta
+    color: "#ffd84a", // yellow
   },
   mini: {
     label: "Mini",
     blurb: "Small, sharp, one-sitting builds.",
-    color: "#4f8a7b", // muted teal
+    color: "#8fe0c0", // mint
   },
   design: {
     label: "Design",
     blurb: "Interfaces & visual work.",
-    color: "#9b6bb0", // dusty violet
+    color: "#ffb0cb", // pink
   },
 };
 
@@ -79,7 +79,8 @@ export type Project = {
   overview?: string; // a short paragraph that sets the scene
   highlights?: string[]; // the concrete wins (numbers read best)
   // ordered "how it works", a real technical breakdown shown on the project page
-  breakdown?: { step: string; detail: string }[];
+  // `image` is the screen (from `images`) that shows this step, if one does
+  breakdown?: { step: string; detail: string; image?: string }[];
   metrics?: Metric[]; // 2–3 punchy stats shown big on the showcase
   stack?: string[]; // tools, 3–6
   // Primary screenshot (gallery thumbnail). Drop files in /public/work/.
@@ -88,7 +89,7 @@ export type Project = {
   // be a bare path or {src, caption}. Falls back to `image` when omitted.
   images?: (string | { src: string; caption?: string })[];
   href?: string; // optional live link
-  cta?: string; // label for that link, e.g. "yourvault.live"
+  cta?: string; // label for that link, e.g. "yanto.app"
   event?: string; // e.g. a hackathon name, "SB Hacks XII"
   // extra links shown on the reel card (demo video, Devpost, GitHub…)
   links?: { label: string; href: string }[];
@@ -96,16 +97,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "yourvault",
+    slug: "yanto",
     index: "01",
     category: "build",
-    title: "yourvault",
+    title: "yanto",
     tagline: "An iMessage AI that turns every video you share into a searchable memory.",
     year: "2026",
     role: "Solo developer",
     status: "shipped",
     overview:
-      "Text yourvault a TikTok, Reel, or YouTube link and it transcribes the video, watches it, and files it into a category it invents, searchable in seconds, all inside iMessage. Ask it anything later and an AI agent answers straight from your own library.",
+      "Text yanto a TikTok, Reel, or YouTube link and it transcribes the video, watches it, and files it into a category it invents, searchable in seconds, all inside iMessage. Ask it anything later and an AI agent answers straight from your own library.",
     highlights: [
       "18-tool Claude agent runs your library straight from iMessage, semantic search, reminders, memory, category edits",
       "Staged worker: yt-dlp + ffmpeg → Whisper transcription → Claude vision on 4 keyframes → structured synthesis",
@@ -126,6 +127,7 @@ export const projects: Project[] = [
       },
       {
         step: "Synthesize",
+        image: "/work/yanto-3.png",
         detail:
           "Claude Sonnet returns structured JSON, title, summary, tags, action items, and a category slug it invents on the fly, biased toward reusing your existing buckets.",
       },
@@ -136,6 +138,7 @@ export const projects: Project[] = [
       },
       {
         step: "Converse",
+        image: "/work/yanto-2.png",
         detail:
           "Back in the thread, an 18-tool Claude Haiku agent runs a bounded tool-use loop, semantic search, reminders, memory, category CRUD, and replies inline under the original reel.",
       },
@@ -146,16 +149,16 @@ export const projects: Project[] = [
       { value: "18", label: "iMessage agent tools" },
     ],
     stack: ["FastAPI", "Next.js", "Claude", "Whisper", "pgvector", "Redis / RQ"],
-    image: "/work/yourvault-1.png",
+    image: "/work/yanto-1.png",
     images: [
-      { src: "/work/yourvault-1.png", caption: "yourvault.live, a smart home for every reel you forgot you saved." },
-      { src: "/work/yourvault-app-1.png", caption: "Your collection, every saved reel auto-shelved, with what Vault has picked up about you on the right." },
-      { src: "/work/yourvault-app-3.png", caption: "Ask your vault, it answers from your own library and the context it's saved." },
-      { src: "/work/yourvault-app-2.png", caption: "Every save opens to its transcript, an AI summary, and tags." },
-      { src: "/work/yourvault-3.png", caption: "And it lives in your texts, drop a link in iMessage, no app to download." },
+      { src: "/work/yanto-1.png", caption: "yanto.app: forward it a video, ask about it weeks later." },
+      { src: "/work/yanto-2.png", caption: "DM it, tag it, or text it. Everything lands in one library." },
+      { src: "/work/yanto-3.png", caption: "It sorts saves into collections by itself. Here, a trip that planned itself." },
+      { src: "/work/yanto-4.png", caption: "Anything that speaks MCP can read your saves." },
+      { src: "/work/yanto-5.png", caption: "On the web, and in your texts." },
     ],
-    href: "https://yourvault.live",
-    cta: "yourvault.live",
+    href: "https://yanto.app",
+    cta: "yanto.app",
   },
   {
     slug: "ai-vs-ai",
@@ -178,6 +181,7 @@ export const projects: Project[] = [
     breakdown: [
       {
         step: "Insert coin",
+        image: "/work/aivsai-1.png",
         detail:
           "A video + CSS arcade intro (no WebGL) powers on a CRT cabinet and expands to a mode-select grid, all React 18 authored in a single file, minified with a custom esbuild step.",
       },
@@ -188,6 +192,7 @@ export const projects: Project[] = [
       },
       {
         step: "Play",
+        image: "/work/aivsai-3.png",
         detail:
           "Every move is a live model call through serverless endpoints (single completion + SSE streaming) with Anthropic prompt caching and provider routing. Some games run real engines, a unit-tested Texas Hold'em engine, a chess library.",
       },
@@ -241,11 +246,13 @@ export const projects: Project[] = [
     breakdown: [
       {
         step: "Extract",
+        image: "/work/program-design-2.png",
         detail:
           "A deterministic extractor walks the repo with ts-morph and builds a facts graph, routes, server actions, middleware, env vars, Prisma models, frontend→route wiring, each node tagged with a file:line and a confidence tier. A file that won't parse becomes a ParseFailure and leaks no partial facts.",
       },
       {
         step: "Check",
+        image: "/work/program-design-3.png",
         detail:
           "checkClaims() takes a structured claim manifest plus the graph and computes CONFIRMED / ABSENT / UNDETERMINED purely from code. ABSENT requires provable absence, an allowlisted pattern, evidence the rule actually ran, and no parse failure, otherwise it degrades to UNDETERMINED.",
       },
@@ -374,11 +381,13 @@ export const projects: Project[] = [
     breakdown: [
       {
         step: "Pick a scenario",
+        image: "/work/cybersimlab-2.png",
         detail:
           "The lab opens on a grid of scenarios tagged by difficulty (Beginner → Advanced) and time estimate, each a self-contained route under /scenarios so new ones can be dropped in.",
       },
       {
         step: "Drop into the terminal",
+        image: "/work/cybersimlab-3.png",
         detail:
           "Starting a scenario boots an interactive console, e.g. a CyberDefender email-security terminal, with a live countdown and a multi-step task list to work through.",
       },
@@ -518,53 +527,62 @@ export type Role = {
   span: string; // "2024, Now"
   note?: string; // optional one-liner
   bullets?: string[]; // the full points, shown on the stage when this role is active
-  logo?: string; // /logos/<x>.(png|svg), falls back to a monogram when absent
-  mono?: string; // monogram text used when there is no logo
+  logo?: string; // /logos/<x>.(png|svg)
+  mark?: string; // or a symbol from lib/emblems.ts
   current?: boolean; // pulses the node for active / incoming roles
   tags?: string[]; // shown on the immersive stage (right side)
+  kind: "job" | "club" | "contest"; // its section on /experience
+  hue: string; // its colour on /experience
   track?: "pro" | "campus"; // "pro" (default) = professional experience; "campus" = campus & beyond
 };
 
-// Ordered oldest → latest, the /experience timeline renders this order
-// top-to-bottom, ending at now.
+// Kept oldest to latest. The /experience page flips it and reads newest first.
 export const experience: Role[] = [
   {
     org: "Boy Scouts of America",
+    kind: "club",
     title: "Eagle Scout",
+    hue: "#2e6b3a",
     span: "Scouting",
     note: "Scouting's highest rank, where the leadership and the see-it-through habit started.",
     bullets: [
       "Earned Eagle Scout, the highest rank in Scouting, reached by a small fraction of those who start.",
       "Led a service project end to end: the plan, the team, and seeing it through to done.",
     ],
-    mono: "⚜",
+    mark: "role-tent",
     tags: ["Leadership", "Eagle Scout", "Service"],
     track: "campus",
   },
   {
-    org: "At 13",
-    title: "Won my first national CTF",
+    org: "National CTF",
+    kind: "contest",
+    title: "Won my first one, at 13",
+    hue: "#a0148f",
     span: "2017",
-    mono: "🏆",
+    mark: "role-cup",
     track: "campus",
   },
   {
     org: "Capture the Flag · Security",
+    kind: "contest",
     title: "CTF Competitor & Security Tinkerer",
+    hue: "#1f2f4d",
     span: "2018 – Now",
     note: "Breaking into things since I was twelve. CTFs are still where I think fastest.",
     bullets: [
       "Compete across the classic categories: web exploitation, reversing, pwn / binary, crypto, and forensics.",
       "It's where the name cursorboy comes from, and still where I think fastest under pressure.",
     ],
-    mono: "⚑",
+    mark: "role-flag",
     current: true,
     tags: ["CTF", "Web exploitation", "Reversing", "Pwn", "Crypto"],
     track: "campus",
   },
   {
     org: "Brains & Motion Education",
+    kind: "job",
     title: "Computer Science Tutor",
+    hue: "#0b6b7d",
     span: "Jun 2022 – Sep 2022",
     note: "Hands-on CS, robotics, and math curriculum.",
     bullets: [
@@ -576,7 +594,9 @@ export const experience: Role[] = [
   },
   {
     org: "Brains & Motion Education",
+    kind: "job",
     title: "Camp Manager & Assistant Manager",
+    hue: "#0b6b7d",
     span: "Aug 2022 – Aug 2023",
     note: "Ran a STEM summer camp end to end.",
     bullets: [
@@ -589,7 +609,9 @@ export const experience: Role[] = [
   },
   {
     org: "NeuraNiche",
+    kind: "job",
     title: "Software Engineer Intern",
+    hue: "#6a3fb0",
     span: "Jun 2024 – Sep 2024",
     note: "GraphRAG retrieval over a PACMAN orchestration layer.",
     bullets: [
@@ -602,7 +624,9 @@ export const experience: Role[] = [
   },
   {
     org: "UC Santa Barbara",
+    kind: "job",
     title: "Undergraduate Researcher",
+    hue: "#0b5d8a",
     span: "Sep 2024 – Mar 2025",
     note: "Risk & probability modeling and data pipelines in Python and R.",
     bullets: [
@@ -616,7 +640,9 @@ export const experience: Role[] = [
   },
   {
     org: "UC Santa Barbara",
+    kind: "job",
     title: "ML/AI Graduate Researcher",
+    hue: "#0b5d8a",
     span: "Mar 2025 – Jun 2025",
     note: "Graduate-level neuroimaging ML research in Python and MATLAB.",
     bullets: [
@@ -631,7 +657,9 @@ export const experience: Role[] = [
   },
   {
     org: "DoorDash",
+    kind: "job",
     title: "Software Engineer Intern",
+    hue: "#c01a2b",
     span: "Summer 2025",
     note: "Backend APIs in Python & Go for real-time delivery.",
     bullets: [
@@ -643,7 +671,9 @@ export const experience: Role[] = [
   },
   {
     org: "TeachShare",
+    kind: "job",
     title: "Founding Engineer",
+    hue: "#0a7a4b",
     span: "2025 – 2026",
     note: "Shipped full-stack features to a platform serving 100K+ educators.",
     bullets: [
@@ -655,7 +685,9 @@ export const experience: Role[] = [
   },
   {
     org: "Consult Your Community · UCSB",
+    kind: "club",
     title: "Business Analyst",
+    hue: "#21479a",
     span: "Sep 2025 – Now",
     note: "Pro-bono strategy and analysis for local small businesses through UCSB's chapter of Consult Your Community.",
     bullets: [
@@ -669,7 +701,9 @@ export const experience: Role[] = [
   },
   {
     org: "UCSB Sigma Eta Pi",
+    kind: "club",
     title: "President & Co-Founder",
+    hue: "#7c1d3f",
     span: "Nov 2025 – Now",
     note: "Brought back the biggest society of student entrepreneurs on campus, and now lead it as president.",
     bullets: [
@@ -683,7 +717,9 @@ export const experience: Role[] = [
   },
   {
     org: "Alaris Security",
+    kind: "job",
     title: "Forward Deployed Engineering Intern",
+    hue: "#2447d8",
     span: "2026 – Now",
     note: "Forward-deployed engineering for security customers.",
     tags: ["Forward deployed", "Security"],
