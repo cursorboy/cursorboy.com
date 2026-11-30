@@ -1,5 +1,5 @@
 // ───────────────────────────────────────────────────────────────────────────
-//  THE REEL — data for the /work experience.
+//  THE REEL, data for the /work experience.
 //  This augments the projects in portfolio.ts without touching them, so the
 //  case-study pages (/work/[slug]) keep working. Edit THIS file to:
 //   • move a project between chapters (Main · Hackathon · Design)
@@ -27,13 +27,13 @@ export const workGroups: {
   {
     id: "main",
     label: "Main",
-    blurb: "Full products — designed, built, and shipped end to end.",
+    blurb: "Full products, designed, built, and shipped end to end.",
     color: projectCategories.build.color, // warm terracotta
   },
   {
     id: "hackathon",
     label: "Hackathon",
-    blurb: "Built fast, under the clock — one sitting, one sharp idea.",
+    blurb: "Built fast, under the clock, one sitting, one sharp idea.",
     color: projectCategories.mini.color, // muted teal
   },
   {
@@ -91,7 +91,7 @@ export const reelItems: ReelItem[] = projects.map((project) => {
   };
 });
 
-// Items bucketed by chapter, in chapter order — what the reel actually renders.
+// Items bucketed by chapter, in chapter order, what the reel actually renders.
 export const reelChapters = workGroups.map((g) => ({
   ...g,
   items: reelItems.filter((it) => it.group === g.id),

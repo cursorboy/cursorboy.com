@@ -6,7 +6,7 @@ import PiamPeek from "@/components/PiamPeek";
 import RippleBackground from "@/components/RippleBackground";
 
 /**
- * Home — the kinetic name field and a quiet worded index. Selecting an entry
+ * Home, the kinetic name field and a quiet worded index. Selecting an entry
  * carries `nav-forward`, so the name scatters into blur while the chosen scene
  * slides in. No corner pills, no numbers to press.
  */

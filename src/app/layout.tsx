@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { Fraunces, JetBrains_Mono } from "next/font/google";
 import { person } from "@/content/portfolio";
 import Providers from "@/components/Providers";
 import SiteChrome from "@/components/SiteChrome";
 import EasterEggs from "@/components/EasterEggs";
 import "./globals.css";
 import "./scenes.css";
-import "./work-index.css";
+import "./work-deck.css";
 
-const display = Bricolage_Grotesque({
+const display = Fraunces({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["400", "600", "700", "800"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 

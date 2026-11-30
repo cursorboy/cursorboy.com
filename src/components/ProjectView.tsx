@@ -8,7 +8,7 @@ import { projects, projectBySlug } from "@/content/portfolio";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-// Transform/opacity-only reveals — no animated blur, so scroll stays smooth.
+// Transform/opacity-only reveals, no animated blur, so scroll stays smooth.
 const group: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.08, delayChildren: 0.22 } },
@@ -82,7 +82,7 @@ export default function ProjectView({ slug }: { slug: string }) {
                 </motion.p>
               )}
 
-              {/* actions — try it live, watch the demo, read the source */}
+              {/* actions, try it live, watch the demo, read the source */}
               {actions.length > 0 && (
                 <motion.div className="pjActions" variants={item}>
                   {actions.map((a) =>
@@ -158,13 +158,13 @@ export default function ProjectView({ slug }: { slug: string }) {
                 <span className="pjShotUrl">{p.cta ?? p.slug}</span>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={hero.src} alt={`${p.title} — screen 1`} />
+              <img src={hero.src} alt={`${p.title}, screen 1`} />
               {hero.caption && <figcaption className="pjShotCap">{hero.caption}</figcaption>}
             </motion.figure>
           )}
         </div>
 
-        {/* the numbers — punchy stats, finally on the page */}
+        {/* the numbers, punchy stats, finally on the page */}
         {p.metrics && p.metrics.length > 0 && (
           <section className="pjMetrics" aria-label="By the numbers">
             {p.metrics.map((m, idx) => (
@@ -183,7 +183,7 @@ export default function ProjectView({ slug }: { slug: string }) {
           </section>
         )}
 
-        {/* technical breakdown — how it actually works */}
+        {/* technical breakdown, how it actually works */}
         {p.breakdown && p.breakdown.length > 0 && (
           <section className="pjHow" aria-label="How it works">
             <motion.p
@@ -239,14 +239,14 @@ export default function ProjectView({ slug }: { slug: string }) {
                   </span>
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.src} alt={`${p.title} — screen ${idx + 2}`} loading="lazy" />
+                <img src={s.src} alt={`${p.title}, screen ${idx + 2}`} loading="lazy" />
                 {s.caption && <figcaption className="pjShotCap">{s.caption}</figcaption>}
               </motion.figure>
             ))}
           </section>
         )}
 
-        {/* up next — a deliberate step to the next chapter */}
+        {/* up next, a deliberate step to the next chapter */}
         <motion.section
           className="pjNext"
           initial={{ opacity: 0, y: 20 }}

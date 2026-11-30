@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useSpring } from "motion/react";
 
 /**
- * A link/button that pulls toward the cursor. Pure motion values — no state.
+ * A link/button that pulls toward the cursor. Pure motion values, no state.
  */
 export default function MagneticLink({
   children,

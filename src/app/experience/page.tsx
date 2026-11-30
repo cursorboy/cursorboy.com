@@ -1,183 +1,193 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, type Variants } from "motion/react";
+import { useState } from "react";
 import Scene from "@/components/Scene";
 import { experience } from "@/content/portfolio";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+/**
+ * Experience — one tree. A single spine runs down the center of the page and
+ * every role branches off it as you scroll: professional work to the left,
+ * campus & beyond to the right, oldest at the top, now at the bottom. The
+ * spine starts at a real acorn and ends at a real White Oak branch (both
+ * plates from The North American Sylva, 1810s, public domain; see
+ * /public/exp/SOURCES.md), so the page literally grows from seed to oak.
+ */
 
-const stage: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
-};
-const rise: Variants = {
-  hidden: { opacity: 0, y: 18, filter: "blur(6px)" },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.55, ease: EASE },
-  },
-};
+const HUES = {
+  pro: { tk: "#41639f", deep: "#2f4a7c" },
+  campus: { tk: "#4f8a7b", deep: "#3a685c" },
+} as const;
 
-function endYear(span: string) {
-  const m = span.match(/\d{4}/g);
-  return m ? m[m.length - 1] : "";
+// merge both tracks into one chronology: oldest first, now last
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function startKey(span: string): number {
+  const y = span.match(/\d{4}/);
+  if (!y) return -1; // "Scouting" opens the story
+  const m = span.match(/^([A-Z][a-z]{2}) /);
+  const month = m ? MONTHS.indexOf(m[1]) : 5; // bare years land mid-year
+  return Number(y[0]) * 12 + month;
+}
+const roles = [...experience].sort((a, b) => startKey(a.span) - startKey(b.span));
+
+function duration(span: string): string | null {
+  const m = span.match(/^([A-Z][a-z]{2}) (\d{4}) – (?:([A-Z][a-z]{2}) (\d{4})|Now)$/);
+  if (!m) return null;
+  const start = Number(m[2]) * 12 + MONTHS.indexOf(m[1]);
+  const now = new Date();
+  const end = m[3]
+    ? Number(m[4]) * 12 + MONTHS.indexOf(m[3])
+    : now.getFullYear() * 12 + now.getMonth();
+  const n = end - start + 1; // inclusive, the way LinkedIn counts
+  if (n < 1) return null;
+  const yrs = Math.floor(n / 12);
+  const mos = n % 12;
+  return [
+    yrs > 0 && `${yrs} yr${yrs > 1 ? "s" : ""}`,
+    mos > 0 && `${mos} mo${mos > 1 ? "s" : ""}`,
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
+// Drawn marks for roles without a logo, one consistent 1.5px stroke.
+const MARKS: Record<string, React.ReactNode> = {
+  "⚑": (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden>
+      <path d="M6 21V4" />
+      <path d="M6 4h11l-2.5 3.5L17 11H6" />
+    </svg>
+  ),
+  "⚜": (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden>
+      <path d="M12 3l7 2.6v5.2c0 4.4-2.9 7.4-7 9.2-4.1-1.8-7-4.8-7-9.2V5.6L12 3z" />
+      <path d="M9.4 11.6l2.6-2.6 2.6 2.6-2.6 2.6-2.6-2.6z" />
+    </svg>
+  ),
+  "🏆": (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden>
+      <path d="M8 4h8v6a4 4 0 0 1-8 0V4z" />
+      <path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11" />
+      <path d="M16 6h3v1.5A3.5 3.5 0 0 1 15.5 11" />
+      <path d="M12 14v3M9 20h6M10.5 17h3" />
+    </svg>
+  ),
+};
+
 export default function ExperiencePage() {
-  const [active, setActive] = useState(0);
-  const rows = useRef<(HTMLLIElement | null)[]>([]);
-
-  // drive the featured role off overall scroll progress, so the very top is the
-  // first role (Sigma Eta Pi) and the very bottom is the last — every role in
-  // between gets its turn as you scroll.
-  useEffect(() => {
-    const n = experience.length;
-    function onScroll() {
-      const max =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const f = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      setActive(Math.round(f * (n - 1)));
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  const r = experience[active];
-  const progress = (active + 1) / experience.length;
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
     <Scene id="experience">
-      <section className="expScene">
-        {/* ── left: the scrolling changelog ─────────────────────────────── */}
-        <div className="expStream">
-          <p className="eyebrow expEyebrow">changelog · experience</p>
+      <section className="oakScene">
+        <header className="oakHead">
+          <h1 className="oakHeading">
+            Where I&rsquo;ve <em>been</em>
+          </h1>
+          <p className="oakLead">
+            One line, oldest at the top. Work branches left, everything else
+            branches right. Tap a branch for the details.
+          </p>
+          <p className="oakLegend" aria-hidden>
+            <span className="oakLegendPro">professional</span>
+            <span className="oakLegendSep">·</span>
+            <span className="oakLegendCampus">campus &amp; beyond</span>
+          </p>
+        </header>
 
-          <div className="expTrack">
-            <span className="expLine" aria-hidden />
-            <motion.span
-              className="expLineFill"
-              aria-hidden
-              animate={{ scaleY: progress }}
-              transition={{ duration: 0.6, ease: EASE }}
-            />
+        <div className="oakTree">
+          <figure className="oakSeed" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/exp/acorn.png" alt="" />
+            <figcaption>the start</figcaption>
+          </figure>
 
-            <ol className="expList">
-              {experience.map((role, i) => (
+          <ol className="oakList">
+            {roles.map((role, i) => {
+              const key = role.org + role.title;
+              const side = (role.track ?? "pro") === "pro" ? "pro" : "campus";
+              const hues = HUES[side];
+              const y = role.span.match(/\d{4}/)?.[0] ?? null;
+              const prevY =
+                i > 0 ? roles[i - 1].span.match(/\d{4}/)?.[0] ?? null : null;
+              const marker = y && y !== prevY ? y : null;
+              const dur = duration(role.span);
+              const about = role.bullets?.join(" ") ?? role.note;
+              const hasDetail =
+                Boolean(about) || (role.tags?.length ?? 0) > 0;
+              const isOpen = open === key;
+              return (
                 <li
-                  key={role.org + role.span}
-                  ref={(el) => {
-                    rows.current[i] = el;
+                  key={key}
+                  className={`oakRow is-${side}${role.current ? " is-now" : ""}${isOpen ? " is-open" : ""}`}
+                  style={{
+                    ["--tk" as string]: hues.tk,
+                    ["--tk-deep" as string]: hues.deep,
                   }}
-                  data-i={i}
-                  className={`expItem ${i === active ? "is-active" : ""} ${
-                    role.current ? "is-current" : ""
-                  }`}
-                  onClick={() =>
-                    rows.current[i]?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "center",
-                    })
-                  }
                 >
-                  <span className="expLogo" aria-hidden>
-                    {role.logo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={role.logo} alt="" loading="lazy" />
-                    ) : (
-                      <span className="expMono">{role.mono ?? role.org[0]}</span>
-                    )}
-                  </span>
-                  <div className="expBody">
-                    <span className="expSpan">{role.span}</span>
-                    <h2 className="expTitle">{role.title}</h2>
-                    <span className="expOrg">{role.org}</span>
-                    {role.note && <p className="expNote">{role.note}</p>}
+                  {marker && (
+                    <span className="oakYear" aria-hidden>
+                      {marker}
+                    </span>
+                  )}
+
+                  <div className="oakSlot">
+                    <button
+                      type="button"
+                      className="oakCard"
+                      aria-expanded={hasDetail ? isOpen : undefined}
+                      disabled={!hasDetail}
+                      onClick={() => hasDetail && setOpen(isOpen ? null : key)}
+                    >
+                      <span className="oakLogo" aria-hidden>
+                        {role.logo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={role.logo} alt="" loading="lazy" />
+                        ) : (
+                          <span className="oakMono">
+                            {(role.mono && MARKS[role.mono]) ?? role.org[0]}
+                          </span>
+                        )}
+                      </span>
+                      <span className="oakMain">
+                        <span className="oakRole">{role.title}</span>
+                        <span className="oakOrg">{role.org}</span>
+                        <span className="oakWhen">
+                          {role.span}
+                          {dur && <span> · {dur}</span>}
+                          {role.current && (
+                            <span className="oakNowPill">now</span>
+                          )}
+                        </span>
+                      </span>
+                      {hasDetail && (
+                        <span className="oakMore" aria-hidden>
+                          +
+                        </span>
+                      )}
+                    </button>
+
+                    <div className="oakDetail">
+                      <div className="oakDetailInner">
+                        {about && <p className="oakAbout">{about}</p>}
+                        {role.tags && role.tags.length > 0 && (
+                          <p className="oakSkills">
+                            <strong>Skills:</strong> {role.tags.join(" · ")}
+                          </p>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </li>
-              ))}
-            </ol>
-          </div>
+              );
+            })}
+          </ol>
+
+          <figure className="oakCrown">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/exp/oak.png" alt="White Oak plate from The North American Sylva, 1810s" />
+            <figcaption className="oakNowCap">Now. Still going.</figcaption>
+          </figure>
         </div>
-
-        {/* ── right: the immersive stage that reacts to the active role ──── */}
-        <aside className="expStage" aria-hidden>
-          <span className="stageRing stageRing1" />
-          <span className="stageRing stageRing2" />
-          <span className="stageGlow" />
-
-          <AnimatePresence mode="popLayout">
-            <motion.span
-              key={`ghost-${active}`}
-              className="stageGhost"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -40 }}
-              transition={{ duration: 0.6, ease: EASE }}
-            >
-              {endYear(r.span)}
-            </motion.span>
-          </AnimatePresence>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              className="stageCard"
-              variants={stage}
-              initial="hidden"
-              animate="show"
-              exit={{ opacity: 0, filter: "blur(8px)", transition: { duration: 0.25 } }}
-            >
-              <motion.span className="stageLogo" variants={rise}>
-                {r.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={r.logo} alt={r.org} />
-                ) : (
-                  <span className="stageMono">{r.mono ?? r.org[0]}</span>
-                )}
-              </motion.span>
-              <motion.span className="stageSpan" variants={rise}>
-                {r.span}
-              </motion.span>
-              <motion.h3 className="stageTitle" variants={rise}>
-                {r.title}
-              </motion.h3>
-              <motion.span className="stageOrg" variants={rise}>
-                {r.org}
-              </motion.span>
-              {r.bullets && r.bullets.length > 0 && (
-                <motion.ul className="stageBullets" variants={rise}>
-                  {r.bullets.map((b, bi) => (
-                    <li key={bi}>{b}</li>
-                  ))}
-                </motion.ul>
-              )}
-              {r.tags && (
-                <motion.ul className="stageTags" variants={rise}>
-                  {r.tags.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </motion.ul>
-              )}
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="stageCount">
-            <span className="stageCountNow">
-              {String(active + 1).padStart(2, "0")}
-            </span>
-            <span className="stageCountAll">
-              / {String(experience.length).padStart(2, "0")}
-            </span>
-          </div>
-        </aside>
       </section>
     </Scene>
   );

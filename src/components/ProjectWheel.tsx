@@ -10,7 +10,7 @@ import {
   type ProjectCategory,
 } from "@/content/portfolio";
 
-/* The work rail — a horizontal filmstrip of project cards. Scroll sideways at
+/* The work rail, a horizontal filmstrip of project cards. Scroll sideways at
    native speed (trackpad swipe, or the mouse wheel translated 1:1), or click any
    card to center it. The centred card is "active": it pops forward, colours up,
    and its full story reads in the panel below. Category chips colour-code and

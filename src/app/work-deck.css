@@ -1,0 +1,596 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   /work — The Deck
+   One build per screen, natural 1:1 scroll — no snap, nothing hidden, so the
+   next project is always visible easing in while the last eases out. Big
+   readable type, one sentence per build, the live site in a frame, and the
+   active build's accent washing the whole page.
+─────────────────────────────────────────────────────────────────────────── */
+
+/* register the wash so the accent colour crossfades instead of jumping */
+@property --wash {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+.deckMain {
+  position: relative;
+  --wash: transparent;
+  transition: --wash 0.9s var(--ease);
+  padding-bottom: clamp(5rem, 12vh, 8rem);
+}
+
+/* ── The accent wash (fixed, behind everything) ──────────────────────────── */
+.deckWash {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+  background:
+    radial-gradient(
+      75% 60% at 50% 30%,
+      color-mix(in oklab, var(--wash) 16%, transparent),
+      transparent 75%
+    ),
+    radial-gradient(
+      60% 50% at 15% 90%,
+      color-mix(in oklab, var(--wash) 10%, transparent),
+      transparent 70%
+    );
+}
+.deckMain[data-washing="on"] .deckWash {
+  opacity: 1;
+}
+
+/* screen-reader-only page heading — the first build is the visual landing */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── One build per screen ─────────────────────────────────────────────────── */
+.deckPage {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.2rem, 2.6vh, 2rem);
+  padding: clamp(4.5rem, 11vh, 7rem) var(--pad) clamp(5rem, 12vh, 7.5rem);
+}
+
+/* the space between builds gets a quiet tick, so the seam reads on purpose */
+.deckPage + .deckPage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: clamp(2.5rem, 7vh, 4.5rem);
+  background: linear-gradient(to bottom, var(--ink-faint), transparent);
+  opacity: 0.5;
+}
+
+/* ── Head: number · year, big title, one readable sentence ────────────────── */
+.deckHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+  max-width: 56rem;
+}
+.deckMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--ink-dim);
+}
+.deckMetaSep {
+  opacity: 0.6;
+}
+.deckTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.deckTitle a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.35s var(--ease);
+}
+.deckTitle a:hover {
+  color: var(--accent);
+}
+.deckTagline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--ink-dim);
+  max-width: 44ch;
+}
+
+/* ── The screen: live site in a frame ─────────────────────────────────────── */
+.deckScreen {
+  position: relative;
+  width: min(100%, 68rem);
+  aspect-ratio: 16 / 9.5;
+  /* the frame absorbs viewport shortness: whatever height remains after the
+     title block, stats row, paddings, and the fixed rail — never past 52svh */
+  max-height: clamp(16rem, 100svh - 31rem, 52svh);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg-2);
+  box-shadow: 0 40px 90px -44px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+.deckPage.is-active .deckScreen {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+  box-shadow:
+    0 50px 110px -40px color-mix(in oklab, var(--accent) 35%, rgba(0, 0, 0, 0.5)),
+    0 0 0 1px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+.deckScreenImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+.deckScreenImg.is-on {
+  opacity: 1;
+}
+/* no site, no shots → the build's highlights, plain and readable */
+.deckPoints {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 42rem;
+  padding-block: clamp(1rem, 3vh, 2rem);
+}
+.deckPoints li {
+  position: relative;
+  padding-left: 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--ink-dim);
+  text-align: left;
+}
+.deckPoints li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* live demo iframe — mounts only for the active build */
+.deckDemo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg-2);
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+  /* a live preview — interaction routes through the open-live overlay so the
+     iframe never traps the page's scroll */
+  pointer-events: none;
+}
+.deckDemo[data-loaded] {
+  opacity: 1;
+}
+.deckDemoTag {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+  backdrop-filter: blur(6px);
+}
+.deckDemoTag[data-live] {
+  color: var(--accent);
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--line));
+}
+.deckDemoOpen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.9rem;
+  text-decoration: none;
+}
+.deckDemoOpen span {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.4rem 0.85rem;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.deckScreen:hover .deckDemoOpen span {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Foot: a few numbers, two links ───────────────────────────────────────── */
+.deckFoot {
+  width: min(100%, 68rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem 2.5rem;
+}
+.deckStats {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2.4rem;
+}
+.deckStat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.deckStatVal {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.deckStatLbl {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--ink-dim);
+}
+.deckActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.5rem;
+}
+.deckOpen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--bg);
+  background: var(--ink);
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  text-decoration: none;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.deckOpen:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+.deckOpen span {
+  transition: transform 0.3s var(--ease);
+}
+.deckOpen:hover span {
+  transform: translateX(3px);
+}
+.deckLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.deckLink:hover {
+  color: var(--ink);
+  border-color: var(--ink-dim);
+}
+
+/* ── One authored moment: the screen rises into its frame as it enters ────── */
+@supports (animation-timeline: view()) {
+  .deckScreen,
+  .deckPoints {
+    animation: deckScreenIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+@keyframes deckScreenIn {
+  from {
+    opacity: 0.3;
+    transform: translateY(3.5rem) scale(0.95);
+  }
+}
+
+/* ── Progress rail — one node per project ────────────────────────────────── */
+.deckDots {
+  position: fixed;
+  right: clamp(0.7rem, 2vw, 1.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: flex-end;
+}
+.deckDot {
+  position: relative;
+  width: 22px;
+  height: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.deckDot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  opacity: 0.4;
+  transition: all 0.35s var(--ease);
+}
+.deckDot:hover::after {
+  opacity: 0.9;
+  transform: scale(1.15);
+}
+.deckDot.is-on::after {
+  width: 22px;
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: 1;
+}
+.deckDotLabel {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--ink);
+  background: color-mix(in oklab, var(--bg) 84%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.2rem 0.55rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.deckDot:hover .deckDotLabel,
+.deckDot.is-on .deckDotLabel {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+@media (max-width: 720px) {
+  .deckDots {
+    display: none;
+  }
+}
+
+/* ── Bottom scene rail sits above the deck ───────────────────────────────── */
+.deckRail {
+  position: fixed;
+  z-index: 6;
+}
+
+/* ── Small screens ───────────────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .deckPage {
+    padding-inline: max(var(--pad), 1rem);
+  }
+  .deckScreen {
+    aspect-ratio: 16 / 11;
+    border-radius: 14px;
+  }
+  .deckFoot {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.2rem;
+  }
+  .deckStats {
+    justify-content: center;
+  }
+}
+
+/* ── Motion off ──────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .deckMain {
+    transition: none;
+  }
+  .deckScreen,
+  .deckPoints {
+    animation: none !important;
+  }
+  .deckScreenImg {
+    transition: none;
+  }
+}
+
+/* ── The shelf — hackathon + design work below the main builds ────────────── */
+.deckShelf {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--pad), 68rem);
+  margin: clamp(3rem, 8vh, 5rem) auto 0;
+}
+.deckShelfTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.deckShelfLine {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.5;
+  color: var(--ink-dim);
+  max-width: 44ch;
+}
+.deckShelfGroup {
+  margin-top: clamp(2.2rem, 5vh, 3.2rem);
+}
+.deckShelfLabel {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.deckShelfDot {
+  align-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.deckShelfBlurb {
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--ink-faint);
+}
+.deckShelfGrid {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: clamp(0.9rem, 2vw, 1.4rem);
+}
+.deckCard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-2);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+a.deckCard:hover {
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--line));
+  transform: translateY(-3px);
+}
+.deckCardShot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: color-mix(in oklab, var(--ink) 4%, var(--bg-2));
+  overflow: hidden;
+}
+.deckCardShot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.deckCardEmpty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--ink-faint);
+}
+.deckCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem 1.05rem;
+}
+.deckCardTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.deckCardLine {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--ink-dim);
+}
+.deckCardYear {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+@supports (animation-timeline: view()) {
+  .deckCard {
+    animation: deckScreenIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deckCard {
+    animation: none !important;
+    transition: none;
+  }
+}

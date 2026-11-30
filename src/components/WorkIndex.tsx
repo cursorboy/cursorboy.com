@@ -7,7 +7,7 @@ import Scene from "@/components/Scene";
 import { chapters, appendix, type CatalogEntry } from "@/content/catalog";
 
 /**
- * THE INDEX — /work as a depth-first entry point.
+ * THE INDEX, /work as a depth-first entry point.
  *
  * Leads with the full builds: each one is its own emphasized chapter, with a
  * stat teaser so its breadth reads before you even click through. Everything
@@ -71,19 +71,19 @@ export default function WorkIndex() {
           <p className="eyebrow">selected work</p>
           <h1 className="ixTitle">The Index</h1>
           <p className="ixLede">
-            The builds come first — each one is its own chapter: what it is, how
+            The builds come first, each one is its own chapter: what it is, how
             it works, and the numbers behind it. Read one all the way through
             before the next. Everything else lives below.
           </p>
         </header>
 
-        {/* Chapters — the full builds, each an immersive case study. */}
+        {/* Chapters, the full builds, each an immersive case study. */}
         <section className="ixSection ixSection--lead">
           <div className="ixSectionHead">
             <span className="ixKicker">builds</span>
             <h2 className="ixSectionTitle">Chapters</h2>
             <span className="ixSectionNote">
-              Full products — each its own read.
+              Full products, each its own read.
             </span>
           </div>
           <ul className="ixList ixList--lead">
@@ -99,7 +99,7 @@ export default function WorkIndex() {
           </ul>
         </section>
 
-        {/* Appendix — everything else, tighter. */}
+        {/* Appendix, everything else, tighter. */}
         {appendix.length > 0 && (
           <section className="ixSection ixSection--appendix">
             <div className="ixSectionHead">
@@ -123,7 +123,7 @@ export default function WorkIndex() {
         )}
       </div>
 
-      {/* The cursor peek — one shared frame, trailing the pointer. */}
+      {/* The cursor peek, one shared frame, trailing the pointer. */}
       <motion.div
         className="ixPeek"
         data-ui
@@ -166,7 +166,7 @@ function Row({
   const external = !isBuild && !!p.href;
   const desc = blurb ?? p.tagline;
   const right = role ?? p.year;
-  const action = isBuild ? "Read chapter" : external ? p.cta ?? "Visit" : "—";
+  const action = isBuild ? "Read chapter" : external ? p.cta ?? "Visit" : "·";
   // Lead rows surface a stat teaser so breadth reads before the click.
   const stats = lead ? p.metrics?.slice(0, 3) ?? [] : [];
 
@@ -238,7 +238,7 @@ function Row({
       </li>
     );
   }
-  // No link yet — a static row.
+  // No link yet, a static row.
   return (
     <li>
       <div {...shared} data-static>

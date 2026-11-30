@@ -92,7 +92,7 @@ export default function ReelCore({
       const cage = new THREE.LineSegments(cageGeo, cageMat);
       group.add(cage);
 
-      // particle field — fewer on small canvases
+      // particle field, fewer on small canvases
       const compact = el.clientWidth < 720;
       const COUNT = reduce ? 0 : compact ? 520 : 1500;
       let pointsMat: import("three").PointsMaterial | null = null;

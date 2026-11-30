@@ -1,5 +1,5 @@
 // ───────────────────────────────────────────────────────────────────────────
-//  THE INDEX — data for the /work page.
+//  THE INDEX, data for the /work page.
 //  A flat, readable catalog of everything Piam has made, grouped into honest
 //  sections. This re-buckets the projects in portfolio.ts WITHOUT touching them
 //  (so the /work/[slug] case studies keep working) and gives the organizations
@@ -36,26 +36,26 @@ export type CatalogSection = {
 // Which section each project lives in, by slug. Anything not listed falls back
 // to its portfolio category mapping below.
 const SECTION_OF_SLUG: Record<string, CatalogSectionId> = {
-  // Products — full builds, shipped end to end
+  // Products, full builds, shipped end to end
   yourvault: "products",
   "ai-vs-ai": "products",
   "program-design": "products",
   "bias-graph": "products",
   "sleep-vision": "products",
   "cyber-sim-lab": "products",
-  // Hackathons — one sitting, one sharp idea
+  // Hackathons, one sitting, one sharp idea
   "hold-that-thought": "hackathons",
   paragon: "hackathons",
   legaleval: "hackathons",
-  // Organizations — things founded / run, beyond a single app
+  // Organizations, things founded / run, beyond a single app
   "ucsb-sep": "organizations",
   "consult-your-community": "organizations",
-  // Interfaces — pure interface / design work
+  // Interfaces, pure interface / design work
   collabboard: "interfaces",
 };
 
 // The real role/title for the org entries (from experience.ts), so they read as
-// things Piam built or runs — not just websites he designed.
+// things Piam built or runs, not just websites he designed.
 const ROLE_OF_SLUG: Record<string, string> = {
   "ucsb-sep": "Co-founder & President",
   "consult-your-community": "Business Analyst",
@@ -64,9 +64,9 @@ const ROLE_OF_SLUG: Record<string, string> = {
 // A tighter descriptor where the case-study tagline is too long for one line.
 const BLURB_OF_SLUG: Record<string, string> = {
   "ucsb-sep":
-    "Co-founded and built UCSB's premier business & entrepreneurship fraternity from the ground up — site, brand, and chapter.",
+    "Co-founded and built UCSB's premier business & entrepreneurship fraternity from the ground up, site, brand, and chapter.",
   "consult-your-community":
-    "Pro-bono strategy for local businesses through UCSB's chapter — and the marketing site that recruits for it.",
+    "Pro-bono strategy for local businesses through UCSB's chapter, and the marketing site that recruits for it.",
 };
 
 function shotsFor(p: Project): string[] {
@@ -98,7 +98,7 @@ const SECTION_DEFS: Omit<CatalogSection, "entries">[] = [
     id: "products",
     label: "Products",
     kicker: "shipped",
-    note: "Full products — designed, built, and shipped end to end.",
+    note: "Full products, designed, built, and shipped end to end.",
   },
   {
     id: "hackathons",
@@ -110,7 +110,7 @@ const SECTION_DEFS: Omit<CatalogSection, "entries">[] = [
     id: "organizations",
     label: "Organizations",
     kicker: "from the ground up",
-    note: "Things I've founded and run — not just code.",
+    note: "Things I've founded and run, not just code.",
   },
   {
     id: "interfaces",
@@ -142,7 +142,7 @@ export const catalog: CatalogSection[] = SECTION_DEFS.map((def) => ({
 export const catalogCount = catalog.reduce((n, s) => n + s.entries.length, 0);
 
 // ── Chapters vs appendix ─────────────────────────────────────────────────────
-// The index leads with the full builds — each one earns its own immersive
+// The index leads with the full builds, each one earns its own immersive
 // chapter at /work/[slug]. Everything else (hackathons, organizations, and
 // interface work) collects into a single tighter "also built" appendix, so the
 // page reads as depth-first, not a tally.

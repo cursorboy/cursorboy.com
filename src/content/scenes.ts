@@ -12,7 +12,7 @@ export type Scene = {
 export const SCENES: Scene[] = [
   { id: "about", label: "About", kicker: "readme", href: "/about" },
   { id: "work", label: "Work", kicker: "shipped", href: "/work" },
-  { id: "inspiration", label: "Inspiration", kicker: "moodboard", href: "/inspiration" },
+  // Inspiration / moodboard removed from the nav for now.
   { id: "experience", label: "Experience", kicker: "changelog", href: "/experience" },
   { id: "contact", label: "Let's talk", kicker: "ping", href: "/contact" },
 ];

@@ -49,6 +49,14 @@ export default function NameLetters() {
     let curve2 = new Float32Array(0); // second arc axis → looping, non-linear
     let mp = new Float32Array(0); // per-cursor morph progress (independent)
     let speedMul = new Float32Array(0); // per-cursor travel speed (varied)
+    let swX = new Float32Array(0); // steal mode: captured cursor position (viewport)
+    let swY = new Float32Array(0);
+    let swVX = new Float32Array(0);
+    let swVY = new Float32Array(0);
+    let swK = new Float32Array(0); // spring stiffness → leaders + stragglers
+    let captured = new Uint8Array(0); // 1 = this cursor is riding your tail
+    let tailBehind = new Float32Array(0); // how many frames back it trails
+    let tailOff = new Float32Array(0); // sideways lane → a ribbon, not a line
     let nameW = 0;
     let nameH = 0;
     let rgb = "22,19,15";
@@ -56,7 +64,7 @@ export default function NameLetters() {
     let raf = 0;
     let raveT = 0; // ms remaining of rave glow
     // pond ripples: expanding rings that kick each cursor as the front reaches it
-    let ripples: {
+    const ripples: {
       x: number;
       y: number;
       start: number;
@@ -70,6 +78,18 @@ export default function NameLetters() {
     let lastMove = 0;
     let saying = false; // cutout is speaking → cursors hold the spoken text
     let chatFast = false; // speech is a live chat reply → cursors form it faster
+    // steal mode: sweep the pointer through the name and cursors stick to it,
+    // trailing behind in a ribbon. The name erodes as you take more.
+    let stealing = false;
+    let tailCount = 0;
+    let lastSentCount = -1;
+    let lastEvtAt = 0;
+    // pointer trail history, captured cursors ride positions from N frames ago
+    const HIST = 300;
+    const histX = new Float32Array(HIST);
+    const histY = new Float32Array(HIST);
+    let histHead = 0;
+    let histLen = 0;
     let melting = false; // animating the spoken text back to the name
     let hushAt = 0;
     let shapeIdx = -1;
@@ -140,6 +160,16 @@ export default function NameLetters() {
       fromX = new Float32Array(n);
       fromY = new Float32Array(n);
       sayMp = new Float32Array(n);
+      swX = new Float32Array(n);
+      swY = new Float32Array(n);
+      swVX = new Float32Array(n);
+      swVY = new Float32Array(n);
+      swK = new Float32Array(n);
+      captured = new Uint8Array(n);
+      tailBehind = new Float32Array(n);
+      tailOff = new Float32Array(n);
+      tailCount = 0; // a rebuild (resize) hands everything back to the name
+      histLen = 0;
       scx = new Float32Array(n);
       scy = new Float32Array(n);
       scvx = new Float32Array(n);
@@ -268,8 +298,17 @@ export default function NameLetters() {
         saying = false;
         melting = false;
       }
+      // steal mode: keep a ring buffer of where the pointer has been, the
+      // tail rides it, each captured cursor a few frames further back
+      if (stealing) {
+        histHead = (histHead + 1) % HIST;
+        histX[histHead] = mx;
+        histY[histHead] = my;
+        if (histLen < HIST) histLen++;
+      }
+
       const settled = !entrance || t > ENTER + 800;
-      if (!reduce && settled && !saying) {
+      if (!reduce && settled && !saying && !stealing) {
         if (idleState === "name" && now - lastMove > 4500) {
           shapeIdx += 1;
           loadShape(shapeIdx);
@@ -286,7 +325,7 @@ export default function NameLetters() {
           lastMove = now; // wait a full idle window before the next shape
         }
       }
-      // global morph drives the state machine — CONSTANT speed (no ease)
+      // global morph drives the state machine, CONSTANT speed (no ease)
       const MSTEP = 0.0024; // slower
 
       const md = morphTarget - morph;
@@ -305,6 +344,29 @@ export default function NameLetters() {
         const st = MSTEP * (speedMul[i] || 1);
         mp[i] = Math.abs(md2) <= st ? morphTarget : mp[i] + Math.sign(md2) * st;
         const m = mp[i];
+
+        // a captured cursor chases its own slot on the pointer's trail, a
+        // few frames back, shifted sideways into its lane → a streaming ribbon
+        if (stealing && captured[i]) {
+          const back = Math.min(tailBehind[i], histLen - 1) | 0;
+          const hi = (histHead - back + HIST * 4) % HIST;
+          const hi2 = (histHead - Math.min(back + 4, histLen - 1) + HIST * 4) % HIST;
+          let txv = histX[hi];
+          let tyv = histY[hi];
+          const dxp = histX[hi2] - txv;
+          const dyp = histY[hi2] - tyv;
+          const dl = Math.hypot(dxp, dyp);
+          if (dl > 0.5) {
+            txv += (-dyp / dl) * tailOff[i];
+            tyv += (dxp / dl) * tailOff[i];
+          }
+          swVX[i] += (txv - swX[i]) * swK[i];
+          swVY[i] += (tyv - swY[i]) * swK[i];
+          swVX[i] *= 0.78;
+          swVY[i] *= 0.78;
+          swX[i] += swVX[i];
+          swY[i] += swVY[i];
+        }
 
         let baseX: number;
         let baseY: number;
@@ -358,10 +420,11 @@ export default function NameLetters() {
             baseY = ly + perpY * off + wobY;
           }
         }
-        const targetX = wb.left + baseX; // viewport space
-        const targetY = wb.top + baseY;
+        const taken = stealing && captured[i] === 1;
+        const targetX = taken ? swX[i] : wb.left + baseX; // viewport space
+        const targetY = taken ? swY[i] : wb.top + baseY;
 
-        // pond ripple: when its wavefront reaches this cursor it gets SHOVED — a
+        // pond ripple: when its wavefront reaches this cursor it gets SHOVED, a
         // velocity kick in a randomised outward direction, like items on a rug
         // when a wave rolls under it. The soft spring below then lets each arrow
         // travel out, jostle around, and wander slowly back into formation.
@@ -371,7 +434,7 @@ export default function NameLetters() {
           const rdx = targetX - rp.x;
           const rdy = targetY - rp.y;
           const rd = Math.hypot(rdx, rdy) || 1;
-          const front = ((now - rp.start) / 1000) * 150; // px/s — matches the bg
+          const front = ((now - rp.start) / 1000) * 150; // px/s, matches the bg
           if (rd > front) continue; // the wave hasn't reached this cursor yet
           rp.hit[i] = 1;
           // the shove weakens with radius, the same way the visible wave does —
@@ -417,7 +480,9 @@ export default function NameLetters() {
         const dist = Math.hypot(axv, ayv) || 1;
         let tox = 0;
         let toy = 0;
-        if (dist < R) {
+        // free cursors still dodge the pointer a little, makes the catch a
+        // catch; the ones already on your tail don't
+        if (!taken && dist < R) {
           const f = 1 - dist / R;
           const push = f * f * PUSH;
           tox = (axv / dist) * push;
@@ -426,6 +491,24 @@ export default function NameLetters() {
         // slow, unsuspicious drift toward the parted position (and back)
         ox[i] += (tox - ox[i]) * 0.06;
         oy[i] += (toy - oy[i]) * 0.06;
+
+        // the steal: brush close enough and this cursor leaves the name for
+        // your tail, it gets a lane, a distance behind you, and a little
+        // kick toward the pointer so the grab reads as a snap
+        if (stealing && !taken && !saying && dist < 34) {
+          captured[i] = 1;
+          const slot = tailCount++;
+          const lane = slot % 130;
+          const layer = (slot / 130) | 0;
+          tailBehind[i] = 5 + lane * 2;
+          tailOff[i] =
+            (layer & 1 ? -1 : 1) * (4 + layer * 5) + (Math.random() - 0.5) * 6;
+          swK[i] = 0.09 + Math.random() * 0.09;
+          swX[i] = targetX + ox[i];
+          swY[i] = targetY + oy[i];
+          swVX[i] = (mx - targetX) * 0.1;
+          swVY[i] = (my - targetY) * 0.1;
+        }
 
         const drawX = targetX + flyX[i] * flo + ox[i] + ambX + bx[i] + scx[i];
         const drawY = targetY + flyY[i] * flo + oy[i] + ambY + by[i] + scy[i];
@@ -440,6 +523,18 @@ export default function NameLetters() {
         ctx!.restore();
       }
       ctx!.globalAlpha = 1;
+
+      // tell the cutout how much of the name has been taken (throttled)
+      if (stealing && tailCount !== lastSentCount && now - lastEvtAt > 120) {
+        lastSentCount = tailCount;
+        lastEvtAt = now;
+        window.dispatchEvent(
+          new CustomEvent("piam:stolen", {
+            detail: { count: tailCount, total: pts.length },
+          }),
+        );
+      }
+
       raf = requestAnimationFrame(frame);
     }
 
@@ -465,8 +560,8 @@ export default function NameLetters() {
     function captureFrom() {
       for (let i = 0; i < pts.length; i++) {
         if (saying) {
-          // reconstruct each cursor's ACTUAL on-screen base position — including
-          // the perpendicular arc (bow) it's currently riding — so a re-target
+          // reconstruct each cursor's ACTUAL on-screen base position, including
+          // the perpendicular arc (bow) it's currently riding, so a re-target
           // mid-flight continues from exactly where the cursor is, instead of
           // snapping to the straight-line point along the old path.
           const sm = sayMp[i];
@@ -506,10 +601,53 @@ export default function NameLetters() {
       captureFrom(); // start from wherever the cursors are right now
       loadText(text); // sets shapeX/shapeY/curve/speedMul + reports the box
       saying = true;
-      chatFast = true; // a chat reply — snap the cursors into it quicker
+      chatFast = true; // a chat reply, snap the cursors into it quicker
       melting = false;
     }
+    // steal mode opens: the name is up for grabs
+    function onSteal() {
+      if (stealing) return;
+      captured.fill(0);
+      tailCount = 0;
+      lastSentCount = -1;
+      histLen = 0;
+      stealing = true;
+      saying = false;
+      melting = false;
+      morph = 0;
+      morphTarget = 0;
+      idleState = "name";
+      for (let i = 0; i < mp.length; i++) mp[i] = 0;
+      lastMove = performance.now();
+    }
     function onHush() {
+      // hand the stolen cursors back → they arc home via the say-morph path
+      if (stealing) {
+        if (!wrap) return;
+        const wb = wrap.getBoundingClientRect();
+        for (let i = 0; i < pts.length; i++) {
+          if (captured[i]) {
+            fromX[i] = swX[i] - wb.left;
+            fromY[i] = swY[i] - wb.top;
+          } else {
+            fromX[i] = pts[i].x; // never taken → stays put through the melt
+            fromY[i] = pts[i].y;
+          }
+          sayMp[i] = 0;
+          shapeX[i] = pts[i].x;
+          shapeY[i] = pts[i].y;
+          curve[i] = (Math.random() * 2 - 1) * (60 + Math.random() * 120);
+          speedMul[i] = 1.6 + Math.random() * 1.4;
+        }
+        captured.fill(0);
+        tailCount = 0;
+        stealing = false;
+        saying = true;
+        chatFast = true;
+        melting = true;
+        hushAt = performance.now();
+        return;
+      }
       if (!saying) return;
       captureFrom();
       for (let i = 0; i < pts.length; i++) {
@@ -520,7 +658,7 @@ export default function NameLetters() {
       melting = true;
       hushAt = performance.now();
     }
-    // hovering a nav button spells that section — same morph, no speech bubble
+    // hovering a nav button spells that section, same morph, no speech bubble
     function onSpell(e: Event) {
       const text = (e as CustomEvent<{ text?: string }>).detail?.text;
       if (!text) return;
@@ -554,6 +692,7 @@ export default function NameLetters() {
     window.addEventListener("kinetic:spell", onSpell);
     window.addEventListener("kinetic:unspell", onHush);
     window.addEventListener("piam:say", onSay);
+    window.addEventListener("piam:steal", onSteal);
     window.addEventListener("piam:hush", onHush);
 
     return () => {
@@ -568,6 +707,7 @@ export default function NameLetters() {
       window.removeEventListener("kinetic:spell", onSpell);
       window.removeEventListener("kinetic:unspell", onHush);
       window.removeEventListener("piam:say", onSay);
+      window.removeEventListener("piam:steal", onSteal);
       window.removeEventListener("piam:hush", onHush);
     };
   }, []);

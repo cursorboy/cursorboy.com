@@ -8,13 +8,13 @@ import { SCENES } from "@/content/scenes";
 
 /**
  * Persistent chrome that survives every route change: the wordmark (home),
- * the theme toggle, the footer stamp, and global keyboard navigation.
+ * the footer stamp, and global keyboard navigation.
  *
  * It is anchored during view transitions (see `view-transition-name: chrome`
- * in scenes.css) so it never slides — it is the one fixed reference point while
+ * in scenes.css) so it never slides, it is the one fixed reference point while
  * the scenes move underneath it.
  */
-// The cursor museum — click the "." in cursorboy.com to cycle these.
+// The cursor museum, click the "." in cursorboy.com to cycle these.
 const ARROW =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M4 3 L4 19 L8.5 14.5 L11.5 20 L14 19 L11 13.5 L17 13.5 Z' fill='white' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E\") 4 3, auto";
 const HOURGLASS =
@@ -30,7 +30,6 @@ const CURSORS: { label: string; css: string }[] = [
 ];
 
 export default function SiteChrome() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [cursorIdx, setCursorIdx] = useState(0);
   const [cursorLabel, setCursorLabel] = useState<string | null>(null);
   const pathname = usePathname();
@@ -50,29 +49,6 @@ export default function SiteChrome() {
         () => setCursorLabel(null),
         1400
       );
-      return next;
-    });
-  }, []);
-
-  // ── theme ────────────────────────────────────────────────────────────────
-  useEffect(() => {
-    const saved =
-      (localStorage.getItem("theme") as "light" | "dark" | null) ?? "light";
-    setTheme(saved);
-    if (saved === "dark")
-      document.documentElement.setAttribute("data-theme", "dark");
-    else document.documentElement.removeAttribute("data-theme");
-    window.dispatchEvent(new Event("theme:change"));
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === "light" ? "dark" : "light";
-      if (next === "dark")
-        document.documentElement.setAttribute("data-theme", "dark");
-      else document.documentElement.removeAttribute("data-theme");
-      localStorage.setItem("theme", next);
-      window.dispatchEvent(new Event("theme:change"));
       return next;
     });
   }, []);
@@ -133,10 +109,6 @@ export default function SiteChrome() {
             2012.)
           </span>
         </Link>
-        <button className="themeToggle" onClick={toggleTheme} data-ui>
-          <span className="themeDot" />
-          {theme === "light" ? "light" : "dark"}
-        </button>
       </header>
 
       <span className="chrome chromeStamp">est · 2026 · {person.location}</span>

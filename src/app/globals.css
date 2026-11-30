@@ -14,25 +14,15 @@
   --accent-soft: #3a352d;
   --particle: 22, 19, 15; /* rgb triplet for the canvas field */
 
-  --font-display: ui-sans-serif, system-ui;
-  --font-mono: ui-monospace, monospace;
+  /* --font-display / --font-mono are set by next/font in layout.tsx
+     (Fraunces + JetBrains Mono). Do NOT redefine them here — a :root
+     fallback overrides the loaded fonts and the whole site silently
+     renders in system fonts. */
 
   --pad: clamp(1.25rem, 5vw, 4.5rem);
   --maxw: 1320px;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-theme="dark"] {
-  --bg: #16181d;
-  --bg-2: #1b1e25;
-  --ink: #ecedf0;
-  --ink-dim: #9aa0ac;
-  --ink-faint: #5c626f;
-  --line: #2a2e38;
-  --accent: #ecedf0;
-  --accent-soft: #cfd2da;
-  --particle: 236, 237, 240;
 }
 
 * {
@@ -81,6 +71,19 @@ body {
 ::selection {
   background: var(--accent);
   color: #fff;
+}
+
+/* the surfaces we didn't draw still carry the design */
+:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+html {
+  scrollbar-color: var(--ink-faint) transparent;
+  scrollbar-width: thin;
+  caret-color: var(--accent);
+  accent-color: var(--accent);
 }
 
 a {
@@ -141,7 +144,7 @@ body::after {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.5rem, 3vw, 2.25rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 .sectionHead .num {
   color: var(--accent);

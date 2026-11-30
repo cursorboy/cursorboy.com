@@ -7,7 +7,7 @@ import { SCENES } from "@/content/scenes";
 
 const MotionLink = motion.create(Link);
 
-/** A section label that drifts toward the cursor when it's near — softly. */
+/** A section label that drifts toward the cursor when it's near, softly. */
 function Item({
   href,
   kicker,

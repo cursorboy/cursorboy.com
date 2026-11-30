@@ -45,7 +45,7 @@ export default function InspirationPage() {
           <p className="eyebrow inspoEyebrow">moodboard · what moves me</p>
           <h1 className="inspoTitle">The wall I steal from.</h1>
           <p className="inspoLede">
-            Art and design that rewires how I build — the studios, pieces, and
+            Art and design that rewires how I build, the studios, pieces, and
             subcultures I keep coming back to.
           </p>
         </header>

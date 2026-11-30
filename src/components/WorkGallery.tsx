@@ -19,13 +19,13 @@ const card: Variants = {
 };
 
 /**
- * Work — a calm, themed gallery. Projects are grouped into three parallel
+ * Work, a calm, themed gallery. Projects are grouped into three parallel
  * categories (Main · Hackathon · Design) so nothing reads as one timeline.
  * Each card cycles its real screenshots on hover and carries its track colour;
  * builds open their full case study (with the title → hero morph) at /work/[slug].
  */
 export default function WorkGallery() {
-  // one project "awake" at a time — drives screenshot cycling + the hero morph
+  // one project "awake" at a time, drives screenshot cycling + the hero morph
   const [hover, setHover] = useState<string | null>(null);
 
   return (
@@ -35,7 +35,7 @@ export default function WorkGallery() {
           <p className="eyebrow">selected work · shipped</p>
           <h1 className="gTitle">The work</h1>
           <p className="gLede">
-            Things I&apos;ve designed and built — full products, hackathon
+            Things I&apos;ve designed and built, full products, hackathon
             sprints, and pure interface work. Three kinds of work, not one
             timeline.
           </p>

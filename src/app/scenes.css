@@ -29,7 +29,7 @@
 .mark {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-size: 1rem;
   transition: opacity 0.3s var(--ease);
 }
@@ -64,37 +64,6 @@
   letter-spacing: 0.01em;
   color: var(--ink-faint);
   text-transform: none;
-}
-.themeToggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font: inherit;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.45rem 0.85rem;
-  cursor: pointer;
-  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
-}
-.themeToggle:hover {
-  border-color: var(--ink-dim);
-  color: var(--ink);
-}
-.themeToggle:active {
-  transform: scale(0.97);
-}
-.themeDot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow: inset 0 0 0 2px var(--bg);
-  border: 1px solid var(--ink-dim);
 }
 .chromeStamp {
   position: fixed;
@@ -241,7 +210,7 @@ html.intro-first .homeIndex {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(1.35rem, 3.6vw, 2.1rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1;
   transition: transform 0.4s var(--ease);
 }
@@ -501,361 +470,561 @@ html.intro-first .homeIndex {
 }
 
 /* ── Experience ───────────────────────────────────────────────────────────── */
-/* split: scrolling changelog on the left, reactive stage on the right */
-.expScene {
+/* the oak: one spine down the center, roles branch left (work) and right
+   (campus & beyond), oldest at the top. Grows from a real acorn to a real
+   White Oak plate (North American Sylva, 1810s, PD; see public/exp/). */
+.oakScene {
   width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: start;
+  max-width: 80rem;
+  margin-inline: auto;
 }
-.expStream {
-  min-width: 0;
-  padding-bottom: 34vh; /* lets the last role reach the centre line */
+
+.oakHead {
+  text-align: center;
+  margin-bottom: clamp(2rem, 5vh, 3.2rem);
 }
-.expEyebrow {
-  margin-bottom: clamp(2rem, 5vw, 3.2rem);
-}
-.expTrack {
-  --chip: 2.8rem;
-  position: relative;
-}
-.expLine,
-.expLineFill {
-  position: absolute;
-  top: 1.4rem;
-  bottom: 1.4rem;
-  left: calc(var(--chip) / 2 - 1px);
-  width: 2px;
-}
-.expLine {
-  background: var(--line);
-}
-.expLineFill {
-  background: var(--accent);
-  transform-origin: top center;
-  transform: scaleY(0);
-}
-.expList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(2rem, 5vw, 3.4rem);
-}
-.expItem {
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--chip) 1fr;
-  gap: clamp(1rem, 3vw, 1.8rem);
-  align-items: start;
-  cursor: pointer;
-  opacity: 0.5;
-  transition: opacity 0.5s var(--ease);
-}
-.expItem.is-active {
-  opacity: 1;
-}
-.expLogo {
-  position: relative;
-  z-index: 1;
-  width: var(--chip);
-  height: var(--chip);
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  border: 1px solid var(--line);
-  background: var(--bg-2);
-  overflow: hidden;
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent);
-  transition: transform 0.5s var(--ease), border-color 0.4s var(--ease);
-}
-.expItem.is-active .expLogo {
-  transform: scale(1.08);
-  border-color: var(--ink-dim);
-}
-.expLogo img {
-  width: 64%;
-  height: 64%;
-  object-fit: contain;
-  filter: grayscale(1) contrast(1.05);
-  opacity: 0.7;
-  transition: filter 0.4s var(--ease), opacity 0.4s var(--ease);
-}
-.expItem.is-active .expLogo img {
-  filter: none;
-  opacity: 1;
-}
-.expMono {
+.oakHeading {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: clamp(3rem, 8vw, 5.5rem);
   letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.oakHeading em {
+  font-style: italic;
+  color: #2f4a7c;
+}
+.oakLead {
+  margin: 1.1rem auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.5;
   color: var(--ink-dim);
-  transition: color 0.3s var(--ease);
+  max-width: 44ch;
 }
-.expItem.is-active .expMono {
-  color: var(--ink);
+.oakLegend {
+  margin-top: 1.2rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
 }
-.expItem.is-current .expLogo::after {
+.oakLegendPro {
+  color: #2f4a7c;
+}
+.oakLegendCampus {
+  color: #3a685c;
+}
+.oakLegendSep {
+  color: var(--ink-faint);
+}
+
+/* ── the tree ─────────────────────────────────────────────────────────────── */
+.oakTree {
+  --gut: clamp(4rem, 9vw, 7rem);
+  position: relative;
+}
+/* the spine, drawn downward as you scroll */
+.oakTree::before {
   content: "";
   position: absolute;
-  top: -3px;
-  right: -3px;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--ink) 45%, var(--line)),
+    color-mix(in oklab, var(--ink) 20%, var(--line))
+  );
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  .oakTree::before {
+    animation: oakSpineGrow linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 85%;
+  }
+}
+@keyframes oakSpineGrow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* the seed: a real acorn opens the line */
+.oakSeed {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: clamp(1.6rem, 4vh, 2.6rem);
+}
+.oakSeed img {
+  width: clamp(56px, 8vw, 84px);
+  height: auto;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(68% 74% at 50% 50%, #000 38%, transparent 86%);
+  mask-image: radial-gradient(68% 74% at 50% 50%, #000 38%, transparent 86%);
+}
+.oakSeed figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  background: var(--bg);
+  padding: 0.1rem 0.5rem;
+}
+
+/* ── rows: year on the spine, entry branching to one side ─────────────────── */
+.oakList {
+  list-style: none;
+  position: relative;
+}
+.oakRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--gut) minmax(0, 1fr);
+}
+.oakRow + .oakRow {
+  margin-top: clamp(1.8rem, 4.5vh, 3rem);
+}
+
+.oakYear {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: start;
+  font-family: var(--font-mono);
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 0.35rem 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.oakSlot {
+  position: relative;
+  grid-row: 2;
+  max-width: 34rem;
+  width: 100%;
+}
+.oakRow.is-pro .oakSlot {
+  grid-column: 1;
+  justify-self: end;
+}
+.oakRow.is-campus .oakSlot {
+  grid-column: 3;
+  justify-self: start;
+}
+/* rows without a fresh year start on row 1 */
+.oakRow:not(:has(.oakYear)) .oakSlot {
+  grid-row: 1;
+}
+
+/* the branch: a line from the spine to the entry, with a bud on the spine */
+.oakSlot::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  width: calc(var(--gut) / 2);
+  height: 1px;
+  background: color-mix(in oklab, var(--tk, var(--ink)) 55%, var(--line));
+}
+.oakRow.is-pro .oakSlot::after {
+  left: 100%;
+  transform-origin: right;
+}
+.oakRow.is-campus .oakSlot::after {
+  right: 100%;
+  transform-origin: left;
+}
+.oakSlot::before {
+  content: "";
+  position: absolute;
+  top: 30px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--bg);
-  animation: statusPulse 2.4s var(--ease) infinite;
+  background: var(--tk, var(--ink));
+  transform: translate(-50%, -50%);
+  transition: transform 0.35s var(--ease);
+  z-index: 1;
 }
-.expBody {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding-top: 0.1rem;
+.oakRow.is-pro .oakSlot::before {
+  left: calc(100% + var(--gut) / 2);
 }
-.expSpan {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-faint);
+.oakRow.is-campus .oakSlot::before {
+  left: calc(0px - var(--gut) / 2);
 }
-.expTitle {
-  margin-top: 0.15rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+.oakRow.is-now .oakSlot::before {
+  animation: oakBudBreathe 2.6s var(--ease) infinite;
 }
-.expOrg {
-  font-size: 0.9rem;
-  color: var(--ink-dim);
+@keyframes oakBudBreathe {
+  0%, 100% {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--tk, var(--ink)) 22%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in oklab, var(--tk, var(--ink)) 10%, transparent);
+  }
 }
-.expNote {
-  margin-top: 0.35rem;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--ink-dim);
-  max-width: 50ch;
+.oakSlot:hover::before {
+  transform: translate(-50%, -50%) scale(1.5);
 }
 
-/* ── the immersive stage (right) ──────────────────────────────────────────── */
-.expStage {
-  position: sticky;
-  top: 16vh;
-  height: 68vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-left: clamp(1.5rem, 4vw, 3.5rem);
-  border-left: 1px solid var(--line);
-  overflow: hidden;
+/* branch + entry grow out of the spine as they enter the viewport */
+@supports (animation-timeline: view()) {
+  .oakRow.is-pro .oakSlot {
+    animation: oakBranchL linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  .oakRow.is-campus .oakSlot {
+    animation: oakBranchR linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  .oakSlot::after {
+    animation: oakTwigGrow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
 }
-.stageGhost {
-  position: absolute;
-  top: 50%;
-  right: -0.06em;
-  transform: translateY(-50%);
-  z-index: 0;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(10rem, 26vw, 21rem);
-  line-height: 1;
-  letter-spacing: -0.06em;
-  color: color-mix(in srgb, var(--ink) 5%, transparent);
-  pointer-events: none;
+@keyframes oakBranchL {
+  from {
+    opacity: 0;
+    transform: translateX(2.2rem);
+  }
 }
-.stageRing {
-  position: absolute;
-  top: 50%;
-  left: clamp(1.5rem, 4vw, 3.5rem);
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  z-index: 0;
-  pointer-events: none;
+@keyframes oakBranchR {
+  from {
+    opacity: 0;
+    transform: translateX(-2.2rem);
+  }
 }
-.stageRing1 {
-  width: 23rem;
-  height: 23rem;
-  margin: -11.5rem 0 0 -4rem;
-  border-style: dashed;
-  opacity: 0.5;
-  animation: ringSpin 40s linear infinite;
+@keyframes oakTwigGrow {
+  from {
+    transform: scaleX(0);
+  }
 }
-.stageRing2 {
-  width: 14rem;
-  height: 14rem;
-  margin: -7rem 0 0 -1rem;
-  opacity: 0.4;
-  animation: ringSpin 26s linear infinite reverse;
-}
-.stageGlow {
-  position: absolute;
-  top: 50%;
-  left: clamp(1.5rem, 4vw, 3.5rem);
-  width: 18rem;
-  height: 18rem;
-  margin: -9rem 0 0 -4rem;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--ink) 9%, transparent),
-    transparent 70%
-  );
-  filter: blur(22px);
-  z-index: 0;
-  pointer-events: none;
-  animation: glowBreathe 5.5s var(--ease) infinite;
-}
-.stageCard {
+
+/* ── the entry itself: big, LinkedIn-anatomy, tap to unfold ───────────────── */
+.oakCard {
   position: relative;
-  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.2s var(--ease);
+}
+.oakCard:disabled {
+  cursor: default;
+}
+.oakCard:not(:disabled):active {
+  transform: scale(0.99) translateY(1px);
+}
+/* left-side entries mirror: logo hugs the spine, text flows away from it */
+.oakRow.is-pro .oakCard {
+  flex-direction: row-reverse;
+}
+.oakRow.is-pro .oakMain {
+  align-items: flex-end;
+  text-align: right;
+}
+.oakRow.is-pro .oakMore {
+  margin-left: 0;
+  margin-right: auto;
+}
+.oakRow.is-pro .oakDetailInner {
+  padding-left: 0;
+  padding-right: calc(56px + 1.1rem);
+}
+.oakRow.is-pro .oakAbout,
+.oakRow.is-pro .oakSkills {
+  margin-left: auto;
+  text-align: right;
+}
+
+.oakLogo {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--tk, var(--line)) 24%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--tk, var(--bg-2)) 7%, var(--bg-2));
+  overflow: hidden;
+  transition: transform 0.35s var(--ease), border-color 0.3s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+.oakCard:hover:not(:disabled) .oakLogo {
+  transform: scale(1.07) rotate(-3deg);
+  border-color: color-mix(in oklab, var(--tk, var(--line)) 45%, var(--line));
+  box-shadow: 0 8px 20px -10px color-mix(in oklab, var(--tk, var(--ink)) 45%, transparent);
+}
+.oakLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 7px;
+}
+.oakMono {
+  display: grid;
+  place-items: center;
+  color: var(--tk-deep, var(--ink-dim));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+.oakMono svg {
+  width: 26px;
+  height: 26px;
+}
+
+.oakMain {
+  min-width: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.55rem;
-  max-width: 30ch;
 }
-.stageLogo {
-  width: clamp(4rem, 9vw, 5.6rem);
-  height: clamp(4rem, 9vw, 5.6rem);
+.oakRole {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: color 0.3s var(--ease);
+}
+.oakCard:hover:not(:disabled) .oakRole {
+  color: var(--tk-deep, var(--ink));
+}
+.oakOrg {
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+  color: var(--ink);
+  line-height: 1.4;
+}
+.oakWhen {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+.oakNowPill {
+  margin-left: 0.55rem;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tk-deep, var(--ink));
+  background: color-mix(in oklab, var(--tk, transparent) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--tk, var(--ink)) 45%, var(--line));
+  border-radius: 4px;
+  padding: 0.08rem 0.42rem;
+  vertical-align: 1px;
+}
+.oakMore {
+  flex: 0 0 auto;
+  margin-left: auto;
+  width: 1.6rem;
+  height: 1.6rem;
   display: grid;
   place-items: center;
-  margin-bottom: 0.9rem;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: var(--bg-2);
-  overflow: hidden;
-  box-shadow: 0 24px 55px -26px rgba(0, 0, 0, 0.5);
-}
-.stageLogo img {
-  width: 62%;
-  height: 62%;
-  object-fit: contain;
-}
-.stageMono {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.3rem, 3vw, 1.9rem);
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.stageSpan {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 1.2rem;
   color: var(--ink-faint);
+  transition: transform 0.35s var(--ease), color 0.3s var(--ease);
 }
-.stageTitle {
+.oakCard:hover:not(:disabled) .oakMore {
+  color: var(--tk-deep, var(--ink));
+  transform: scale(1.25);
+}
+.oakRow.is-open .oakMore {
+  transform: rotate(45deg);
+  color: var(--tk-deep, var(--ink));
+}
+
+/* the fold-out: prose, then skills */
+.oakDetail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+.oakRow.is-open .oakDetail {
+  grid-template-rows: 1fr;
+}
+.oakDetailInner {
+  overflow: hidden;
+  min-height: 0;
+  padding-left: calc(56px + 1.1rem);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.4s var(--ease) 0.08s, transform 0.4s var(--ease) 0.08s;
+}
+.oakRow.is-open .oakDetailInner {
+  opacity: 1;
+  transform: none;
+}
+.oakAbout {
+  margin-top: 0.8rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-}
-.stageOrg {
-  font-size: 1rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  line-height: 1.6;
   color: var(--ink-dim);
+  max-width: 58ch;
 }
-.stageBullets {
-  list-style: none;
-  margin-top: 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  max-width: 46ch;
-}
-.stageBullets li {
-  position: relative;
-  padding-left: 1.15rem;
-  font-size: 0.92rem;
+.oakSkills {
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   line-height: 1.5;
   color: var(--ink-dim);
 }
-.stageBullets li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 5px;
-  height: 5px;
-  background: var(--accent);
-  transform: rotate(45deg);
+.oakSkills strong {
+  font-weight: 600;
+  color: var(--tk-deep, var(--ink));
 }
-.stageTags {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.9rem;
-}
-.stageTags li {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--ink-dim);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.26rem 0.7rem;
-  background: color-mix(in srgb, var(--bg-2) 55%, transparent);
-}
-.stageCount {
-  position: absolute;
-  bottom: 0;
-  left: clamp(1.5rem, 4vw, 3.5rem);
+
+/* ── the crown: the acorn became an oak ───────────────────────────────────── */
+.oakCrown {
+  position: relative;
   z-index: 1;
+  margin: clamp(2rem, 5vh, 3.5rem) auto 0;
   display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  font-family: var(--font-mono);
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
-.stageCountNow {
-  font-size: 1.4rem;
+.oakCrown img {
+  width: min(26rem, 82vw);
+  height: auto;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(58% 60% at 50% 46%, #000 36%, transparent 80%);
+  mask-image: radial-gradient(58% 60% at 50% 46%, #000 36%, transparent 80%);
+}
+.oakNowCap {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
-.stageCountAll {
-  font-size: 0.85rem;
-  color: var(--ink-faint);
+
+/* ── narrow screens: spine moves left, everything branches right ──────────── */
+@media (max-width: 860px) {
+  .oakTree {
+    --gut: 2.4rem;
+  }
+  .oakTree::before {
+    left: 1.2rem;
+    margin-left: 0;
+  }
+  .oakRow {
+    grid-template-columns: var(--gut) minmax(0, 1fr);
+  }
+  .oakYear {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding-left: 0;
+    margin-bottom: 0.7rem;
+  }
+  .oakRow.is-pro .oakSlot,
+  .oakRow.is-campus .oakSlot {
+    grid-column: 2;
+    grid-row: auto;
+    justify-self: start;
+    max-width: none;
+  }
+  .oakRow:not(:has(.oakYear)) .oakSlot {
+    grid-row: 1;
+  }
+  .oakRow.is-pro .oakSlot::after,
+  .oakRow.is-campus .oakSlot::after {
+    left: auto;
+    right: 100%;
+    width: calc(var(--gut) - 1.2rem + 4px);
+    transform-origin: left;
+  }
+  .oakRow.is-pro .oakSlot::before,
+  .oakRow.is-campus .oakSlot::before {
+    left: calc(0px - var(--gut) + 1.2rem);
+  }
+  .oakSeed,
+  .oakCrown {
+    align-items: flex-start;
+    padding-left: 0;
+  }
+  .oakSeed {
+    align-items: center;
+  }
+  .oakCrown img {
+    width: min(20rem, 88vw);
+  }
+  /* single column: un-mirror the left-side entries */
+  .oakRow.is-pro .oakCard {
+    flex-direction: row;
+  }
+  .oakRow.is-pro .oakMain {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .oakRow.is-pro .oakMore {
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .oakRow.is-pro .oakDetailInner {
+    padding-left: calc(56px + 1.1rem);
+    padding-right: 0;
+  }
+  .oakRow.is-pro .oakAbout,
+  .oakRow.is-pro .oakSkills {
+    margin-left: 0;
+    text-align: left;
+  }
+  @supports (animation-timeline: view()) {
+    .oakRow.is-pro .oakSlot {
+      animation-name: oakBranchR;
+    }
+  }
 }
 
-@keyframes ringSpin {
-  to {
-    transform: rotate(360deg);
+/* ── motion off ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .oakTree::before,
+  .oakSlot,
+  .oakSlot::after,
+  .oakRow.is-now .oakSlot::before {
+    animation: none !important;
   }
-}
-@keyframes glowBreathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  50% {
-    transform: scale(1.13);
-    opacity: 0.9;
+  .oakSlot::before,
+  .oakLogo,
+  .oakCard,
+  .oakDetail,
+  .oakDetailInner,
+  .oakMore {
+    transition: none;
   }
 }
 
-/* stage is a desktop affordance — collapse to the timeline on narrow screens */
-@media (max-width: 900px) {
-  .expScene {
-    grid-template-columns: 1fr;
-  }
-  .expStage {
-    display: none;
-  }
-  .expStream {
-    padding-bottom: 0;
-  }
-  .expItem {
-    opacity: 1;
-    cursor: default;
-  }
-  .expItem .expLogo img {
-    filter: none;
-    opacity: 1;
-  }
-}
 
 /* ── Skills (/skills) ─────────────────────────────────────────────────────── */
 .skillsScene {
@@ -869,7 +1038,7 @@ html.intro-first .homeIndex {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(2.2rem, 7vw, 4rem);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 .skillsSub {
@@ -922,7 +1091,7 @@ html.intro-first .homeIndex {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(2rem, 6vw, 4.4rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   color: transparent;
   -webkit-text-stroke: 1px var(--ink-faint);
@@ -961,7 +1130,7 @@ html.intro-first .homeIndex {
   text-transform: uppercase;
   color: var(--ink-dim);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.42rem 0.8rem;
   display: inline-flex;
   align-items: center;
@@ -1119,7 +1288,7 @@ html.intro-first .homeIndex {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(1.4rem, 4vw, 2.4rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   transition: transform 0.4s var(--ease);
 }
 .workYear {
@@ -1173,7 +1342,7 @@ html.intro-first .homeIndex {
   font-size: 0.7rem;
   color: var(--ink-dim);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.24rem 0.65rem;
 }
 .workLink {
@@ -1218,7 +1387,7 @@ html.intro-first .homeIndex {
   font-weight: 800;
   font-size: clamp(2.8rem, 11vw, 7rem);
   line-height: 0.98;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 .contactLine {
   display: block;
@@ -1238,7 +1407,7 @@ html.intro-first .homeIndex {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(1.1rem, 3.6vw, 2rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   border-bottom: 1px solid var(--line);
   transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
@@ -1254,15 +1423,18 @@ html.intro-first .homeIndex {
   gap: clamp(1rem, 4vw, 2rem);
 }
 .contactSocial {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
   color: var(--ink-dim);
-  transition: color 0.3s var(--ease);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 .contactSocial:hover {
   color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* ── Easter-egg toast ─────────────────────────────────────────────────────── */
@@ -1278,7 +1450,7 @@ html.intro-first .homeIndex {
   background: var(--bg-2);
   border: 1px solid var(--line);
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.7rem 1.2rem;
   font-size: 0.82rem;
   color: var(--ink);
@@ -1557,7 +1729,7 @@ html.intro-first .homeIndex {
   letter-spacing: 0.04em;
   color: var(--ink-dim);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.22rem 0.6rem;
 }
 .pjTileMeta {
@@ -1660,9 +1832,11 @@ html.intro-first .homeIndex {
 }
 .pjDetailOverview {
   margin-top: 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 400;
   color: var(--ink-dim);
-  font-size: clamp(1rem, 1.7vw, 1.15rem);
-  line-height: 1.65;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  line-height: 1.6;
   max-width: 60ch;
 }
 .pjHighlights {
@@ -1676,9 +1850,11 @@ html.intro-first .homeIndex {
 .pjHighlight {
   position: relative;
   padding-left: 1.6rem;
+  font-family: var(--font-display);
+  font-weight: 400;
   color: var(--ink);
-  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
-  line-height: 1.5;
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 1.55;
 }
 .pjHiMark {
   position: absolute;
@@ -1739,8 +1915,10 @@ html.intro-first .homeIndex {
   margin-bottom: 0.4rem;
 }
 .pjStepDetail {
+  font-family: var(--font-display);
+  font-weight: 400;
   color: var(--ink-dim);
-  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
   line-height: 1.6;
   max-width: 62ch;
 }
@@ -1814,8 +1992,9 @@ html.intro-first .homeIndex {
 .pjShotCap {
   padding: 0.9rem 1.1rem 1.1rem;
   border-top: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.95rem;
   line-height: 1.5;
   color: var(--ink-dim);
 }
@@ -1838,7 +2017,7 @@ html.intro-first .homeIndex {
   font-size: 0.7rem;
   color: var(--ink-dim);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.26rem 0.7rem;
 }
 .pjVisit {
@@ -1879,7 +2058,7 @@ html.intro-first .homeIndex {
   letter-spacing: 0.02em;
   color: var(--ink-dim);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.4rem 0.85rem;
   transition:
     color 0.3s var(--ease),
@@ -1915,7 +2094,7 @@ html.intro-first .homeIndex {
   font-weight: 700;
   font-size: clamp(2.1rem, 6vw, 3.4rem);
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 .pjMetricLbl {
@@ -1979,14 +2158,16 @@ html.intro-first .homeIndex {
   font-weight: 700;
   font-size: clamp(1.8rem, 5vw, 3rem);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 .pjNextTagline {
   display: block;
   margin-top: 0.8rem;
   max-width: 52ch;
+  font-family: var(--font-display);
+  font-weight: 400;
   color: var(--ink-dim);
-  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
   line-height: 1.5;
 }
 .pjNextArrow {
@@ -2023,7 +2204,7 @@ html.intro-first .homeIndex {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(2.2rem, 7vw, 4rem);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 .showIntroSub {
@@ -2200,7 +2381,7 @@ html.intro-first .homeIndex {
   align-items: center;
   gap: 0.45rem;
   padding: 0.35rem 0.7rem;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: blur(6px);
@@ -2279,7 +2460,7 @@ html.intro-first .homeIndex {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.5rem, 3.4vw, 2.2rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 .showMetricLabel {
@@ -2302,7 +2483,7 @@ html.intro-first .homeIndex {
   letter-spacing: 0.03em;
   color: var(--ink-dim);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.26rem 0.7rem;
 }
 .showActions {
@@ -2442,7 +2623,7 @@ html.intro-first .homeIndex {
   color: var(--ink-dim);
   background: none;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.4rem 0.85rem;
   cursor: pointer;
   transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
@@ -2551,13 +2732,15 @@ html.intro-first .homeIndex {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 7px;
   border-radius: 6px 6px 0 0;
   background: color-mix(in srgb, var(--ink) 16%, transparent);
-  transition: background 0.42s var(--ease), height 0.42s var(--ease);
+  transform: scaleY(0.57);
+  transform-origin: top;
+  transition: background 0.42s var(--ease), transform 0.42s var(--ease);
 }
 .railCard.is-active .railCardBar {
-  height: 7px;
+  transform: scaleY(1);
   background: var(--cat);
 }
 .railCardTop {
@@ -2858,7 +3041,7 @@ html.intro-first .homeIndex {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.4rem, 3vw, 2rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 .wheelDetailMetrics dd {
@@ -2881,7 +3064,7 @@ html.intro-first .homeIndex {
   letter-spacing: 0.03em;
   color: var(--ink-dim);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 0.26rem 0.7rem;
 }
 .wheelDetailActions {
@@ -2916,11 +3099,10 @@ html.intro-first .homeIndex {
   transform: translateY(90%); /* idle: just a sliver of his head peeks */
   transition: transform 0.55s var(--ease);
 }
-.piamPeek:hover {
+.piamPeek:hover,
+.piamPeek.is-live {
   transform: translateY(0);
 }
-/* while speaking, an inline transform (set in PiamPeek) sends him up to the
-   bubble; it overrides the resting/hover transforms above. */
 .piamPeekBtn {
   position: relative;
   display: block;
@@ -2948,8 +3130,8 @@ html.intro-first .homeIndex {
     transform: translateY(0);
   }
 }
-/* hold still (no bloop) while he's up at the bubble talking */
-.piamPeek.is-saying .piamPeekBtn,
+/* hold still (no bloop) while he's out watching the swarm */
+.piamPeek.is-live .piamPeekBtn,
 .piamPeek:hover .piamPeekBtn {
   animation: none;
 }
@@ -2984,117 +3166,32 @@ html.intro-first .homeIndex {
   }
 }
 
-/* speech bubble that wraps around the cursor-arrows while he talks. sits below
-   the canvas (z-2) so the arrows form the words on top of it. */
-.piamSayBubble {
-  position: fixed;
-  z-index: 3; /* sits above the canvas so its outline reads cleanly */
-  transform: translate(-50%, -50%) scale(0.86);
-  border: 2px solid var(--ink);
-  border-radius: 46% 54% 50% 50% / 52% 50% 50% 48%;
-  background: transparent; /* no fill → the cursor-arrows stay crisp inside it */
-  box-shadow: 0 24px 55px -28px rgba(0, 0, 0, 0.25);
-  opacity: 0;
-  pointer-events: none;
-  animation: bubblePop 0.5s var(--ease) forwards;
-}
-.piamSayBubble::after {
-  content: "";
+/* little tag above his head while the swarm is out */
+.piamHint {
   position: absolute;
-  right: 13%;
-  bottom: -12px;
-  width: 24px;
-  height: 24px;
-  background: var(--bg);
-  border-right: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  border-bottom-right-radius: 7px;
-  transform: rotate(45deg);
-}
-@keyframes bubblePop {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.82);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
-/* the little chat bar that appears when you click him — talk back to Piam */
-.piamChat {
-  position: fixed;
-  z-index: 41;
-  left: 50%;
-  bottom: clamp(1.1rem, 4vh, 2.4rem);
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.4rem 0.4rem 0.95rem;
-  width: min(92vw, 30rem);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 22px 50px -26px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent);
-  animation: piamChatIn 0.45s var(--ease) both;
-}
-@keyframes piamChatIn {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 14px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-.piamChatInput {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: none;
-  outline: none;
-  color: var(--ink);
+  bottom: calc(100% + 0.5rem);
+  right: 0;
+  white-space: nowrap;
   font-family: var(--font-display);
-  font-size: 0.98rem;
-  letter-spacing: -0.01em;
-}
-.piamChatInput::placeholder {
-  color: var(--ink-faint);
-}
-.piamChatSend,
-.piamChatClose {
-  flex: 0 0 auto;
-  width: 2rem;
-  height: 2rem;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  font-size: 0.82rem;
   color: var(--ink-dim);
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
-    transform 0.2s var(--ease);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.3rem 0.75rem;
+  backdrop-filter: blur(8px);
+  animation: piamHintIn 0.45s var(--ease) both;
+  pointer-events: none;
 }
-.piamChatSend:hover:not(:disabled),
-.piamChatClose:hover {
-  color: var(--ink);
-  border-color: var(--ink-faint);
-  transform: scale(1.06);
-}
-.piamChatSend:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-.piamChatClose {
-  font-size: 1.05rem;
-  line-height: 1;
+@keyframes piamHintIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */

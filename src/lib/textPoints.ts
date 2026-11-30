@@ -1,4 +1,4 @@
-// Samples rendered text into a list of points — used to make particles/cursors
+// Samples rendered text into a list of points, used to make particles/cursors
 // assemble into words and to build the name out of tiny cursor glyphs.
 
 export type Pt = { x: number; y: number };

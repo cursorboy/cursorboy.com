@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
  * A liquid background for the home page, rendered in WebGL. The whole surface is
  * a textured "fluid" that gently undulates on its own; clicks (and nav-hover
  * ripples, via the shared `kinetic:ripple` event) drop expanding waves that
- * refract — warp — the surface like real water. Falls back silently to the CSS
+ * refract, warp, the surface like real water. Falls back silently to the CSS
  * background if WebGL is unavailable.
  */
 const MAX = 16;
@@ -49,12 +49,12 @@ float height(vec2 p){
     float age = (uTime - r.z) * 0.001;
     if(age < 0.0) continue;
     float d = distance(p, r.xy);
-    float front = age * 150.0;    // px/s — the expanding wavefront (slow)
+    float front = age * 150.0;    // px/s, the expanding wavefront (slow)
     float x = front - d;          // distance behind the front
     if(x < 0.0) continue;         // ahead of the front: undisturbed
     // a short packet: 1–2 oscillations that decay inward and fade over ~2s,
     // i.e. a stone dropped in the pond rather than a continuous wave train
-    // amplitude fades as the ring SPREADS (by radius), not by time — so the wave
+    // amplitude fades as the ring SPREADS (by radius), not by time, so the wave
     // never dies mid-screen; it travels until it has rolled off the edges
     float env = exp(-x * 0.013) * exp(-front * 0.0011);
     h += r.w * 13.0 * sin(x * 0.058) * env;
@@ -148,7 +148,7 @@ export default function RippleBackground() {
     let W = 0;
     let H = 0;
     function size() {
-      // render at 1x — a soft background doesn't need retina, and it keeps the
+      // render at 1x, a soft background doesn't need retina, and it keeps the
       // per-pixel shader cheap
       W = window.innerWidth;
       H = window.innerHeight;
@@ -175,7 +175,7 @@ export default function RippleBackground() {
     }
     function onClick(e: MouseEvent) {
       const el = e.target as HTMLElement | null;
-      if (el && el.closest(".piamPeek, .themeToggle, [data-no-ripple]")) return;
+      if (el && el.closest(".piamPeek, [data-no-ripple]")) return;
       window.dispatchEvent(
         new CustomEvent("kinetic:ripple", {
           detail: { x: e.clientX, y: e.clientY, strength: 1.6 },

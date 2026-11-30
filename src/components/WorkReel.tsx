@@ -20,11 +20,11 @@ import {
 import ReelCore, { type ReelCoreState } from "./ReelCore";
 
 /**
- * THE WORK — a horizontal filmstrip.
+ * THE WORK, a horizontal filmstrip.
  *
  * Every project is a card on one strip you scroll sideways at native speed
  * (trackpad swipe, mouse wheel mapped 1:1, or click-and-drag). Cards snap to
- * centre; whatever lands in the middle is the ACTIVE project — it pops forward,
+ * centre; whatever lands in the middle is the ACTIVE project, it pops forward,
  * colours up, and cycles its real screenshots while the rest of the strip dims
  * back. Click any card to glide it to centre. Chapter labels (Main · Hackathon
  * · Design) divide the strip and the track buttons jump to one. A persistent
@@ -105,7 +105,7 @@ function ReelSkeleton() {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   DESKTOP — the horizontal filmstrip
+   DESKTOP, the horizontal filmstrip
    ───────────────────────────────────────────────────────────────────────── */
 function DeskReel() {
   const coreState = useRef<ReelCoreState>({ progress: 0, accent: null });
@@ -311,7 +311,7 @@ function DeskReel() {
 
       <header className="reelRailHead" data-ui>
         <div className="reelRailTitleWrap">
-          <p className="eyebrow">selected work — 2024 ··· 2026</p>
+          <p className="eyebrow">selected work, 2024 ··· 2026</p>
           <h1 className="reelTitle reelRailTitle">The Work</h1>
         </div>
         <div className="deskSolos" role="group" aria-label="Jump to a track">
@@ -385,7 +385,7 @@ function DeskReel() {
   );
 }
 
-/* ── one card on the strip — a framed, cycling screen + read-out ──────────── */
+/* ── one card on the strip, a framed, cycling screen + read-out ──────────── */
 function DeskCard({
   item,
   live,
@@ -529,7 +529,7 @@ function DeskCard({
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   MOBILE — vertical fallback (no pin). Tracks stack as chapters.
+   MOBILE, vertical fallback (no pin). Tracks stack as chapters.
    ───────────────────────────────────────────────────────────────────────── */
 function MobileReel() {
   const coreState = useRef<ReelCoreState>({ progress: 0, accent: null });

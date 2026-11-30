@@ -20,8 +20,10 @@ export default function Scene({
   id: SceneT["id"];
   children: React.ReactNode;
 }) {
+  // A scene can be off the nav (e.g. inspiration) while its page still exists —
+  // it renders without a kicker and borrows wrap-around neighbours.
   const i = SCENES.findIndex((s) => s.id === id);
-  const scene = SCENES[i];
+  const scene: SceneT | undefined = SCENES[i];
   const prev = SCENES[(i - 1 + SCENES.length) % SCENES.length];
   const next = SCENES[(i + 1) % SCENES.length];
 
@@ -72,9 +74,11 @@ export default function Scene({
           </Link>
         </nav>
 
-        <span className="sceneKicker" aria-hidden>
-          {scene.kicker}
-        </span>
+        {scene?.kicker && (
+          <span className="sceneKicker" aria-hidden>
+            {scene.kicker}
+          </span>
+        )}
       </main>
     </ViewTransition>
   );
