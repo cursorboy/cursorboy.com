@@ -157,8 +157,8 @@ export const projects: Project[] = [
       { src: "/work/yanto-4.png", caption: "Anything that speaks MCP can read your saves." },
       { src: "/work/yanto-5.png", caption: "On the web, and in your texts." },
     ],
-    href: "https://yanto.app",
-    cta: "yanto.app",
+    href: "https://www.yanto.app/",
+    cta: "Yanto",
   },
   {
     slug: "ai-vs-ai",
